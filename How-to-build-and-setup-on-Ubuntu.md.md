@@ -2,8 +2,7 @@
 
 #### Installing dependencies
 ```bash 
-sudo apt-get update -y --allow-releaseinfo-change
-sudo apt-get install --no-install-recommends -y git bison flex cmake make gcc libc6-dev libsdl2-dev libogg-dev libvorbis-dev zlib1g-dev
+sudo apt-get install build-essential libsdl2-dev cmake libvorbis-dev flex bison git
 ```
 #### Getting the source code
 ```bash 
