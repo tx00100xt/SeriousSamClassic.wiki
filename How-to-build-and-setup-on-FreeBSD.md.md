@@ -31,12 +31,15 @@ tar -xJvpf SamTSE-XPLUS.tar.xz -C SeriousSamClassic/SamTSE
 #### Change CMakeLists.txt
 If you are building for everyone, then you need to replace -march=native to mtune=generis in the CMakeLists.txt file
 ```bash 
-cd SeriousSamClassic
-find . -name "CMakeLists.txt" -exec sed -i 's/-march=native/-mtune=generic/g' {} +
-cd ..
-cd SeriousSamAlphaRemake
-find . -name "CMakeLists.txt" -exec sed -i 's/-march=native/-mtune=generic/g' {} +
-cd ..
+cd SeriousSamClassic/SamTFE/Sources
+awk '{sub("-march=native","-mtune=generic")}1' CMakeLists.txt > CmakeTemp.txt && mv CmakeTemp.txt CMakeLists.txt
+cd ../../../
+cd SeriousSamClassic/SamTSE/Sources
+awk '{sub("-march=native","-mtune=generic")}1' CMakeLists.txt > CmakeTemp.txt && mv CmakeTemp.txt CMakeLists.txt
+cd ../../../
+cd SeriousSamAlphaRemake/Sources
+awk '{sub("-march=native","-mtune=generic")}1' CMakeLists.txt > CmakeTemp.txt && mv CmakeTemp.txt CMakeLists.txt
+cd ../../
 ```
 #### Building SamTFE and SamTFE XPLUS:
 ```bash 
