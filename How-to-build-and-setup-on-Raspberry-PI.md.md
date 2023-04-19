@@ -34,11 +34,13 @@ mkdir build
 mkdir build-xplus
 cd build
 cmake -DCMAKE_BUILD_TYPE=Release -DRPI4=TRUE -DTFE=TRUE -DUSE_I386_NASM_ASM=FALSE .. # -DUSE_I386_NASM_ASM=FALSE need for 32-bit OS
+make ecc
 make -j4
 cd ..
 cp -vfr Entities/PlayerWeaponsHD.es Entities/PlayerWeapons.es
 cd build-xplus
 cmake -DCMAKE_BUILD_TYPE=Release -DRPI4=TRUE -DTFE=TRUE -DUSE_I386_NASM_ASM=FALSE ..  # -DUSE_I386_NASM_ASM=FALSE need for 32-bit OS
+make ecc
 make -j4
 ```
 Place the resulting binaries and libraries from build and build/Debug into the SamTFE/Bin folder
@@ -63,11 +65,13 @@ mkdir build
 mkdir build-xplus
 cd build-standart
 cmake -DCMAKE_BUILD_TYPE=Release -DRPI4=TRUE -DUSE_I386_NASM_ASM=FALSE ..  # -DUSE_I386_NASM_ASM=FALSE need for 32-bit OS
+make ecc
 make -j4
 cd ..
 cp -vfr EntitiesMP/PlayerWeaponsHD.es EntitiesMP/PlayerWeapons.es
 cd build-xplus
 cmake -DCMAKE_BUILD_TYPE=Release -DRPI4=TRUE -DUSE_I386_NASM_ASM=FALSE ..  # -DUSE_I386_NASM_ASM=FALSE need for 32-bit OS
+make ecc
 make -j4
 ```
 Place the resulting binaries and libraries from build and build/Debug into the SamTFE/Bin folder
@@ -91,6 +95,7 @@ cd SeriousSamAlphaRemake/Sources
 mkdir build
 cd build
 cmake -DCMAKE_BUILD_TYPE=Release -DTFE=TRUE -DRPI4=TRUE ..
+make ecc
 make -j4
 ```
 Place the resulting libraries libEntities.so and libGame.so from build/Debug into the SamTFE/Mods/SSA/Bin folder
