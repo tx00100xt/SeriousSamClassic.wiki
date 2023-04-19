@@ -1,0 +1,22 @@
+### Welcome to the SeriousSamClassic wiki
+
+The wiki details how to build and run the game with Alpha Remake and XPLUS modifications
+
+
+### General
+* [About of Alpha Remake modification.](https://github.com/tx00100xt/SeriousSamClassic/wiki/About-Alpha-Remake.md)
+* [About of XPLUS modification.](https://github.com/tx00100xt/SeriousSamClassic/wiki/About-XPLUS.md)
+
+### Development
+
+* [Building on Debian/Ubuntu Linux](https://github.com/tx00100xt/SeriousSamClassic/wiki/How-to-build-and-setup-on-Ubuntu.md)
+* [Building on Arch Linux](https://github.com/tx00100xt/SeriousSamClassic/wiki/How-to-build-and-setup-on-Arch.md)
+* [Building on Alpine Linux](https://github.com/tx00100xt/SeriousSamClassic/wiki/How-to-build-and-setup-on-Alpine.md)
+* [Building on Gentoo Linux](https://github.com/tx00100xt/SeriousSamClassic/wiki/How-to-build-and-setup-on-Gentoo.md)
+* [Building on FreeBSD](https://github.com/tx00100xt/SeriousSamClassic/wiki/How-to-build-and-setup-on-FreeBSD.md)
+* [Building on Raspberry PI](https://github.com/tx00100xt/SeriousSamClassic/wiki/How-to-build-and-setup-on-Raspberry-PI.md)
+* [Building for Raspberry PI using QEMU native mode](https://github.com/tx00100xt/SeriousSamClassic/wiki/How-to-build-and-setup-for-Raspberry-PI-QEMU-native.md)
+* [Building for Raspberry PI using QEMU user mode](https://github.com/tx00100xt/SeriousSamClassic/wiki/How-to-build-and-setup-for-Raspberry-PI-QEMU-user.md)
+* [Building on Elbrus OS](https://github.com/tx00100xt/SeriousSamClassic/wiki/How-to-build-and-setup-on-Elbrus-OS.md)
+
+Note: The wiki is under construction, new pages will be added as they are written.
