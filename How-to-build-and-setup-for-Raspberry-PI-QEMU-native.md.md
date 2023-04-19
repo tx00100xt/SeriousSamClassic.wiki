@@ -90,7 +90,7 @@ virbr0: flags=4099<UP,BROADCAST,MULTICAST>  mtu 1500
 We will need this network interface later to communicate with the virtual machine.
 
 We go to the page [https://www.raspberrypi.com/software/operating-systems/](https://www.raspberrypi.com/software/operating-systems/) and select the desired system. In
-Let's take Raspbian bullseye as an example, the current version is 2021-10-30-raspios-bullseye-armhf.img and 2021-10-30-raspios-bullseye-arm64.img.
+Let's take Raspbian bullseye as an example, the current version is 2023-02-22-raspios-bullseye-armhf.img and 2023-02-22-raspios-bullseye-arm64.img.
 
 Download and unpack the compressed image:
 
