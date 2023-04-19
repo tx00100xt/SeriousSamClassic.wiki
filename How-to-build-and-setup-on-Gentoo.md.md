@@ -1,6 +1,7 @@
 ## How to build and setup on Gentoo Linux.
 
-To build under Gentoo, you should use the serioussam overlay, which is included in the [https://github.com/gentoo/api-gentoo-org](https://github.com/gentoo/api-gentoo-org)
+To build under Gentoo, you should use the serioussam overlay,  
+which is included in the [https://github.com/gentoo/api-gentoo-org](https://github.com/gentoo/api-gentoo-org)
 
 ### Getting serioussam overlay
 
