@@ -41,11 +41,13 @@ mkdir build
 mkdir build-xplus
 cd build
 cmake -DCMAKE_BUILD_TYPE=Release -DTFE=TRUE ..
+make ecc
 make -j8
 cd ..
 cp -vfr Entities/PlayerWeaponsHD.es Entities/PlayerWeapons.es
 cd build-xplus
 cmake -DCMAKE_BUILD_TYPE=Release -DTFE=TRUE ..
+make ecc
 make -j8
 ```
 
@@ -60,11 +62,13 @@ mkdir build
 mkdir build-xplus
 cd build
 cmake -DCMAKE_BUILD_TYPE=Release ..
+make ecc
 make -j8
 cd ..
 cp -vfr EntitiesMP/PlayerWeaponsHD.es EntitiesMP/PlayerWeapons.es
 cd build-xplus
 cmake -DCMAKE_BUILD_TYPE=Release ..
+make ecc
 make -j8
 ```
 
@@ -78,6 +82,7 @@ cd SeriousSamAlphaRemake/Sources
 mkdir build
 cd build
 cmake -DCMAKE_BUILD_TYPE=Release -DTFE=TRUE ..
+make ecc
 make -j8
 ```
 
