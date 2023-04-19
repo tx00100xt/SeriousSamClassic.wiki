@@ -19,4 +19,3 @@ The wiki details how to build and run the game with Alpha Remake and XPLUS modif
 * [Building for Raspberry PI using QEMU user mode](https://github.com/tx00100xt/SeriousSamClassic/wiki/How-to-build-and-setup-for-Raspberry-PI-QEMU-user.md)
 * [Building on Elbrus OS](https://github.com/tx00100xt/SeriousSamClassic/wiki/How-to-build-and-setup-on-Elbrus-OS.md)
 
-Note: The wiki is under construction, new pages will be added as they are written.
