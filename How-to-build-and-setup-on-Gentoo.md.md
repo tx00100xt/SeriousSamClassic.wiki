@@ -28,3 +28,4 @@ unmount /mnt/cdrom
 ```
 After installation, shortcuts for launching games will appear in the menu,
 
+![menu](https://i121.fastpic.org/big/2023/0419/84/4e2b3b142ef10cdb822d006f9e661084.jpeg)
