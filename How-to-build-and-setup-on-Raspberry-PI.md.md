@@ -47,15 +47,15 @@ Place the resulting binaries and libraries from build and build/Debug into the S
 ```bash 
 cd ..
 cd build
-cp SamTFE/Bin
-cp SamTFE/Bin
+cp -vfr Debug/*.so ../../Bin
+cp -vfr {SeriousSam,DedicatedServer,MakeFONT} ../../Bin
 ```
 Place the resulting libraries libEntities.so and libGame.so from build-xplus/Debug into the SamTFE/Mods/XPLUS/Bin folder
 ```bash 
 cd ..
 cd build-xplus
-cp SamTFE/Bin
-cp SamTFE/Bin
+cp -vfr Debug/libEntities.so ../../Mods/XPLUS/Bin
+cp -vfr Debug/libGame.so ../../Mods/XPLUS/Bin
 cd ../../../../
 ```
 #### Building SamTSE and SamTSE XPLUS:
@@ -78,15 +78,15 @@ Place the resulting binaries and libraries from build and build/Debug into the S
 ```bash 
 cd ..
 cd build
-cp SamTFE/Bin
-cp SamTFE/Bin
+cp -vfr Debug/*.so ../../Bin
+cp -vfr {SeriousSam,DedicatedServer,MakeFONT} ../../Bin
 ```
-Place the resulting libraries libEntities.so and libGame.so from build-xplus/Debug into the SamTFE/Mods/XPLUS/Bin folder
+Place the resulting libraries libEntitiesMP.so and libGameMP.so from build-xplus/Debug into the SamTFE/Mods/XPLUS/Bin folder
 ```bash 
 cd ..
 cd build-xplus
-cp SamTFE/Bin
-cp SamTFE/Bin
+cp -vfr Debug/libEntitiesMP.so ../../Mods/XPLUS/Bin
+cp -vfr Debug/libGameMP.so ../../Mods/XPLUS/Bin
 cd ../../../../
 ```
 #### Build for SeriousSamAlphaRemake:
@@ -100,8 +100,8 @@ make -j4
 ```
 Place the resulting libraries libEntities.so and libGame.so from build/Debug into the SamTFE/Mods/SSA/Bin folder
 ```bash 
-cp SamTFE/Bin
-cp SamTFE/Bin
+cp -vfr Debug/libEntities.so ../../Mods/SSA/Bin
+cp -vfr Debug/libGame.so ../../Mods/SSA/Bin
 cd ../../../../
 ```
 #### Game resources
@@ -115,8 +115,8 @@ If you have a digital copy of the game on Steam then the resources can be found 
 
 ```bash 
 cd SeriousSamClassic
-cp -vfr "~/.local/share/Steam/SteamApps/common/Serious Sam Classic The First Encounter/"{*.gro,Levels,Help} SamTFE/
-cp -vfr "~/.local/share/Steam/SteamApps/common/Serious Sam Classic The Second Encounter/"{*.gro,Levels,Help} SamTSE/
+cp -vfr "~/.local/share/Steam/SteamApps/common/Serious Sam Classic The First Encounter/"{*.gro,Levels,Help} SamTFE
+cp -vfr "~/.local/share/Steam/SteamApps/common/Serious Sam Classic The Second Encounter/"{*.gro,Levels,Help} SamTSE
 ```
 
 #### GOG version.
@@ -133,12 +133,12 @@ to a directory SeriousSamClassic and run the following commands:
 ```bash 
 cd SeriousSamClassic
 innoextract --gog setup_serious_sam_the_first_encounter_2.0.0.10.exe
-cp -vfr "app/"{*.gro,Levels,Help} SamTFE/
+cp -vfr "app/"{*.gro,Levels,Help} SamTFE
 rm setup_serious_sam_the_first_encounter_2.0.0.10.exe
 rm -rf app
 rm -rf tmp
 innoextract --gog setup_serious_sam_the_second_encounter_2.1.0.8.exe
-cp -vfr "app/"{*.gro,Levels,Help} SamTSE/
+cp -vfr "app/"{*.gro,Levels,Help} SamTSE
 rm setup_serious_sam_the_first_encounter_2.0.0.10.exe
 rm -rf app
 rm -rf tmp
