@@ -119,7 +119,7 @@ cd build
 cp -vfr Debug/*.so ../../Bin
 cp -vfr {SeriousSam,DedicatedServer,MakeFONT} ../../Bin
 ```
-Place the resulting libraries libEntities.so and libGame.so from build-xplus/Debug into the SamTFE/Mods/XPLUS/Bin folder
+Place the resulting libraries libEntitiesMP.so and libGameMP.so from build-xplus/Debug into the SamTFE/Mods/XPLUS/Bin folder
 ```bash 
 cd ..
 cd build-xplus
@@ -150,7 +150,7 @@ cd build
 cp -vfr Debug/*.so ../../Bin
 cp -vfr {SeriousSam,DedicatedServer,MakeFONT} ../../Bin
 ```
-Place the resulting libraries libEntities.so and libGame.so from build-xplus/Debug into the SamTFE/Mods/XPLUS/Bin folder
+Place the resulting libraries libEntitiesMP.so and libGameMP.so from build-xplus/Debug into the SamTFE/Mods/XPLUS/Bin folder
 ```bash 
 cd ..
 cd build-xplus
