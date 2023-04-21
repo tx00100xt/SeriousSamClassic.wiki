@@ -21,4 +21,4 @@ The wiki details how to build and run the game with Alpha Remake and XPLUS modif
 
 #### Building a package
 
-* [Building a package for Debian/Ubuntu](https://github.com/tx00100xt/SeriousSamClassic/wiki/How-to-building-a-package-for-debianubuntu.md)
+* [Building a package for Debian/Ubuntu](https://github.com/tx00100xt/SeriousSamClassic/wiki/How-to-building-a-package-for-Debian-or-Ubuntu.md)
