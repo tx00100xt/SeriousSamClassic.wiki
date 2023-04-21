@@ -240,7 +240,7 @@ nano -w control
 ```
 ```bash
 Package: serioussamclassic
-Version: 1.10.4-0_buster13
+Version: 1.10.4-0
 Architecture: amd64
 Section: games
 Priority: optional
@@ -333,7 +333,7 @@ cp serioussam.png usr/icon/hicolor/32x32,usr/icon/hicolor/48x48/apps
 
 Let's calculate the md5 sums of the files in the package.
 ```bash
-md5deep -r usr > DEBIAN/md5sums
+md5deep -rl usr > DEBIAN/md5sums
 ```
 Assign file permissions
 
@@ -377,7 +377,7 @@ nano -w control
 ```
 ```bash
 Package: serioussamclassic-xplus
-Version: 1.10.4-0_buster13
+Version: 1.10.4-0
 Architecture: amd64
 Section: games
 Priority: optional
@@ -412,7 +412,7 @@ if [ -x "`which update-desktop-database 2>/dev/null`" ] ; then update-desktop-da
 
 Let's calculate the md5 sums of the files in the package.
 ```bash
-md5deep -r usr > DEBIAN/md5sums
+md5deep -rl usr > DEBIAN/md5sums
 ```
 Assign file permissions
 
@@ -452,7 +452,7 @@ nano -w control
 ```
 ```bash
 Package: serioussamclassic-alpha
-Version: 1.5.1-1_buster13
+Version: 1.5.1-1
 Architecture: amd64
 Section: games
 Priority: optional
@@ -487,7 +487,7 @@ if [ -x "`which update-desktop-database 2>/dev/null`" ] ; then update-desktop-da
 
 Let's calculate the md5 sums of the files in the package.
 ```bash
-md5deep -r usr > DEBIAN/md5sums
+md5deep -rl usr > DEBIAN/md5sums
 ```
 Assign file permissions
 
