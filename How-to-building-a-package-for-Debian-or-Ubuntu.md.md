@@ -133,7 +133,7 @@ If you chose the first recommended option, set it to:
 </pre>
 If you have chosen the second recommended option, then add additional lines to the post install script:
 <pre>
-HOME_DIR=$(cat /etc/passwd | grep $USER | sed 's|.*::||' | sed -r 's/:.+//')
+HOME_DIR=$(cat /etc/passwd | grep $USER |  sed -r 's!^[^/]+!!' | sed -r 's/:.+//')
 echo $HOME_DIR
 cp -rf /usr/share/serioussam/SE1_10b.gro $HOME_DIR/.local/share/Serious-Engine/serioussam
 cp -rf /usr/share/serioussamse/SE1_10b.gro $HOME_DIR/.local/share/Serious-Engine/serioussamse
@@ -260,7 +260,7 @@ chmod a+x postinst
 <pre>
 #!/bin/bash
 set -e
-HOME_DIR=$(cat /etc/passwd | grep $USER | sed 's|.*::||' | sed -r 's/:.+//')
+HOME_DIR=$(cat /etc/passwd | grep $USER |  sed -r 's!^[^/]+!!' | sed -r 's/:.+//')
 echo $HOME_DIR
 rm -rf $HOME_DIR/.local/share/Serious-Engine
 mkdir $HOME_DIR $HOME_DIR/.local/share/Serious-Engine
@@ -281,7 +281,7 @@ chmod a+x postrm
 <pre>
 #!/bin/bash
 set -e
-HOME_DIR=$(cat /etc/passwd | grep $USER | sed 's|.*::||' | sed -r 's/:.+//')
+HOME_DIR=$(cat /etc/passwd | grep $USER |  sed -r 's!^[^/]+!!' | sed -r 's/:.+//')
 echo $HOME_DIR
 rm -rf $HOME_DIR/.local/share/Serious-Engine/serioussam/SE1_10b.gro
 rm -rf $HOME_DIR/.local/share/Serious-Engine/serioussamse/SE1_10b.gro
