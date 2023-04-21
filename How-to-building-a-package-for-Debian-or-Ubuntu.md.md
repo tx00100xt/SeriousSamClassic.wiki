@@ -202,7 +202,7 @@ cd build
 cmake -DCMAKE_BUILD_TYPE=Release -DTFE=TRUE ..
 make ecc
 make -j8
-cd ../../../../
+cd ../../../
 ```
 ### Prepare and building deb package
 
@@ -255,6 +255,7 @@ Description: Open source game engine version developed by Croteam for Serious Sa
 
 ```bash
 nano -w postinst
+chmod a+x postinst
 ```
 <pre>
 #!/bin/bash
@@ -275,6 +276,7 @@ if [ "$1" = "configure" ] && [ -x "`which update-desktop-database 2>/dev/null`" 
 
 ```bash
 nano -w postrm
+chmod a+x postrm
 ```
 <pre>
 #!/bin/bash
@@ -309,7 +311,7 @@ Categories=Application;Game;
 
 ```bash
 nano -w serioussamse.desktop
-cd ../../
+cd ../../../
 ```
 
 <pre>
