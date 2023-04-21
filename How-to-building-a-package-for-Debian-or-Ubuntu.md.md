@@ -32,7 +32,7 @@ The dedicated server and the font creation utility for the game are also located
 /usr/bin/"internal game name"-mkfont
 </pre>
 
-The game libraries will be searched in the following [directories:](https://github.com/tx00100xt/SeriousSamClassic/blob/main/SamTFE/Sources/Engine/Engine.cpp#L748)
+The game libraries will be searched in the following [directories:](https://github.com/tx00100xt/SeriousSamClassic-VK/blob/main/SamTFE/Sources/Engine/Engine.cpp#L748)
 <pre>
 /usr/lib/"internal game name"/
 /usr/lib64/"internal game name"/
@@ -147,13 +147,13 @@ sudo apt-get install build-essential cmake flex bison git wget libsdl2-dev libvo
 ```
 #### Getting the source code
 ```bash 
-git clone https://github.com/tx00100xt/SeriousSamClassic.git
+git clone https://github.com/tx00100xt/SeriousSamClassic-VK.git
 git clone https://github.com/tx00100xt/SeriousSamAlphaRemake.git
 ```
 #### Change CMakeLists.txt
 Since you are building a package for everyone, you need to replace -march=native to mtune=generis in the CMakeLists.txt file
 ```bash 
-cd SeriousSamClassic
+cd SeriousSamClassic-VK
 find . -name "CMakeLists.txt" -exec sed -i 's/-march=native/-mtune=generic/g' {} +
 cd ..
 cd SeriousSamAlphaRemake
@@ -162,7 +162,7 @@ cd ..
 ```
 #### Building SamTFE and SamTFE XPLUS
 ```bash 
-cd SeriousSamClassic/SamTFE/Sources
+cd SeriousSamClassic-VK/SamTFE/Sources
 mkdir build
 mkdir build-xplus
 cd build
@@ -179,7 +179,7 @@ cd ../../../../
 ```
 #### Building SamTSE and SamTSE XPLUS
 ```bash 
-cd SeriousSamClassic/SamTSE/Sources
+cd SeriousSamClassic-VK/SamTSE/Sources
 mkdir build
 mkdir build-xplus
 cd build
@@ -204,7 +204,9 @@ make ecc
 make -j8
 cd ../../../../
 ```
-#### Prepare and building deb package
+### Prepare and building deb package
+
+#### serioussamclassic:
 
 Create directories for the package being created.
 ```bash 
@@ -217,7 +219,7 @@ cd ..
 ```
 Let's copy the compiled files and data files.
 ```bash
-cd SeriousSamClassic
+cd SeriousSamClassic-VK
 cp -vfr SamTFE/Sources/build/serioussam* ../serioussamclassic-1.10.4-1_buster13_amd64/usr/bin
 cp -vfr SamTSE/Sources/build/serioussamse* ../serioussamclassic-1.10.4-1_buster13_amd64/usr/bin
 cp -vfr SamTFE/Sources/build/Debug/libEngine.so ../serioussamclassic-1.10.4-1_buster13_amd64/usr/lib/x86_64-linux-gnu
@@ -244,7 +246,7 @@ Section: games
 Priority: optional
 Installed-Size: 12600
 Maintainer: tx00100xt <tx00100xt@yandex.ru>
-Homepage: https://github.com/tx00100xt/SeriousSamClassic.git
+Homepage: https://github.com/tx00100xt/SeriousSamClassic-VK.git
 Pre-Depends:
 Recommends: mangohud
 Depends: glibc (>= 2.24), sdl2, libvorbis, zlib, zenity
@@ -341,6 +343,161 @@ Let's build a deb package.
 ```bash
 dpkg-deb --build serioussamclassic-1.10.4-1_buster13_amd64
 ```
+Now let's build deb packages for modifications
+
+#### serioussamclassic-xplus:
+
+Create directories for the package being created.
+```bash 
+mkdir serioussamclassic-xplus-1.10.4-1_buster13_amd64
+cd serioussamclassic-xplus-1.10.4-1_buster13_amd64
+mkdir {DEBIAN,usr,usr/lib,usr/lib,usr/lib/x86_64-linux-gnu}
+mkdir {usr/lib/x86_64-linux-gnu/serioussam,usr/lib/x86_64-linux-gnu/serioussamse}
+mkdir {usr/lib/x86_64-linux-gnu/serioussam/Mods,usr/lib/x86_64-linux-gnu/serioussam/Mods/XPLUS}
+mkdir {usr/lib/x86_64-linux-gnu/serioussamse/Mods,usr/lib/x86_64-linux-gnu/serioussamse/Mods/XPLUS}
+cd ..
+```
+Let's copy the compiled files and data files.
+```bash
+cd SeriousSamClassic-VK
+cp -vfr SamTFE/Sources/build-xplus/Debug/*.so ../serioussamclassic-xplus-1.10.4-1_buster13_amd64/usr/lib/x86_64-linux-gnu/serioussam/Mods/XPLUS
+cp -vfr SamTSE/Sources/build-xplus/Debug/*.so ../serioussamclassic-xplus-1.10.4-1_buster13_amd64/usr/lib/x86_64-linux-gnu/serioussamse/Mods/XPLUS
+cd ..
+```
+Now let's create the files to create the deb package.
+
+```bash
+cd serioussamclassic-xplus-1.10.4-1_buster13_amd64/DEBIAN
+```
+```bash
+nano -w control
+```
+```bash
+Package: serioussamclassic-xplus
+Version: 1.10.4-0_buster13
+Architecture: amd64
+Section: games
+Priority: optional
+Installed-Size: 12600
+Maintainer: tx00100xt <tx00100xt@yandex.ru>
+Homepage: https://github.com/tx00100xt/SeriousSamClassic-VK.git
+Pre-Depends: serioussamclassic
+Recommends: mangohud
+Depends: glibc (>= 2.24), sdl2, libvorbis, zlib, zenity
+Description: Open source nodifications based on game engine version developed by Croteam for Serious Sam Classic (Windows, Linux, FreeBSD, Raspberry Pi OS)
+```
+
+```bash
+nano -w postinst
+```
+<pre>
+#!/bin/bash
+set -e
+if [ "$1" = "configure" ] && [ -x "`which update-menus 2>/dev/null`" ] ; then update-menus ; fi
+if [ "$1" = "configure" ] && [ -x "`which update-desktop-database 2>/dev/null`" ] ; then update-desktop-database ; fi
+</pre>
+
+```bash
+nano -w postrm
+```
+<pre>
+#!/bin/bash
+set -e
+if [ -x "`which update-menus 2>/dev/null`" ] ; then update-menus ; fi
+if [ -x "`which update-desktop-database 2>/dev/null`" ] ; then update-desktop-datab
+</pre>
+
+Let's calculate the md5 sums of the files in the package.
+```bash
+md5deep -r usr > DEBIAN/md5sums
+```
+Assign file permissions
+
+```bash
+cd ../
+chown -R root:root serioussamclassic-xplus-1.10.4-1_buster13_amd6
+```
+Let's build a deb package.
+
+```bash
+dpkg-deb --build serioussamclassic-xplus-1.10.4-1_buster13_amd64
+```
+#### serioussamclassic-alpha:
+
+Create directories for the package being created.
+```bash 
+mkdir serioussamclassic-alpha-1.5.1-1_buster13_amd64
+cd serioussamclassic-alpha-1.5.1-1_buster13_amd64
+mkdir {DEBIAN,usr,usr/lib,usr/lib,usr/lib/x86_64-linux-gnu,usr/lib/x86_64-linux-gnu/serioussam}
+mkdir {usr/lib/x86_64-linux-gnu/serioussam/Mods,usr/lib/x86_64-linux-gnu/serioussam/Mods/SSA}
+cd ..
+```
+Let's copy the compiled files and data files.
+```bash
+cd SeriousSamClassic-VK
+cp -vfr SamTFE/Sources/build-xplus/Debug/*.so ../serioussamclassic-alpha-1.5.1-1_buster13_amd64/usr/lib/x86_64-linux-gnu/serioussam/Mods/XPLUS
+cp -vfr SamTSE/Sources/build-xplus/Debug/*.so ../serioussamclassic-alpha-1.5.1-1_buster13_amd64/usr/lib/x86_64-linux-gnu/serioussamse/Mods/XPLUS
+cd ..
+```
+Now let's create the files to create the deb package.
+
+```bash
+cd serioussamclassic-alpha-1.5.1-1_buster13_amd64/DEBIAN
+```
+```bash
+nano -w control
+```
+```bash
+Package: serioussamclassic-alpha
+Version: 1.5.1-1_buster13
+Architecture: amd64
+Section: games
+Priority: optional
+Installed-Size: 12600
+Maintainer: tx00100xt <tx00100xt@yandex.ru>
+Homepage: https://github.com/tx00100xt/SeriousSamClassic-VK.git
+Pre-Depends: serioussamclassic
+Recommends: mangohud
+Depends: glibc (>= 2.24), sdl2, libvorbis, zlib, zenity
+Description: Open source nodifications based on game engine version developed by Croteam for Serious Sam Classic (Windows, Linux, FreeBSD, Raspberry Pi OS)
+```
+
+```bash
+nano -w postinst
+```
+<pre>
+#!/bin/bash
+set -e
+if [ "$1" = "configure" ] && [ -x "`which update-menus 2>/dev/null`" ] ; then update-menus ; fi
+if [ "$1" = "configure" ] && [ -x "`which update-desktop-database 2>/dev/null`" ] ; then update-desktop-database ; fi
+</pre>
+
+```bash
+nano -w postrm
+```
+<pre>
+#!/bin/bash
+set -e
+if [ -x "`which update-menus 2>/dev/null`" ] ; then update-menus ; fi
+if [ -x "`which update-desktop-database 2>/dev/null`" ] ; then update-desktop-datab
+</pre>
+
+Let's calculate the md5 sums of the files in the package.
+```bash
+md5deep -r usr > DEBIAN/md5sums
+```
+Assign file permissions
+
+```bash
+cd ../
+chown -R root:root serioussamclassic-alpha-1.10.4-1_buster13_amd6
+```
+Let's build a deb package.
+
+```bash
+dpkg-deb --build serioussamclassic-alpha-1.10.4-1_buster13_amd64
+```
+
 You can use gdebi-gtk to install the package.
 
 ### Modifications resources
@@ -373,7 +530,7 @@ If you have a digital copy of the game on Steam then the resources can be found 
 ~/.local/share/Steam/SteamApps/common/Serious Sam Classic The Second Encounter/ (the default Steam game installation directory on Linux).
 
 ```bash 
-cd SeriousSamClassic
+cd SeriousSamClassic-VK
 cp -vfr "~/.local/share/Steam/SteamApps/common/Serious Sam Classic The First Encounter/"{*.gro,Levels,Help} ~/.local/share/Serious-Engine/serioussam
 cp -vfr "~/.local/share/Steam/SteamApps/common/Serious Sam Classic The Second Encounter/"{*.gro,Levels,Help} ~/.local/share/Serious-Engine/serioussamse
 ```
