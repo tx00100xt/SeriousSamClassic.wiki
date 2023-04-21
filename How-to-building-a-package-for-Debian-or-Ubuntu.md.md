@@ -322,8 +322,8 @@ Categories=Application;Game;
 
 Choose a suitable game icon for the shortcut in the menu and copy it to the prepared package
 ```bash
-md5deep -r usr > DEBIAN/md5sums
-
+cp serioussam.png usr/icon/hicolor/32x32,usr/icon/hicolor/32x32/apps
+cp serioussam.png usr/icon/hicolor/32x32,usr/icon/hicolor/48x48/apps
 ```
 
 Let's calculate the md5 sums of the files in the package.
