@@ -92,8 +92,8 @@ Place the resulting libraries libEntities.so and libGame.so from build-xplus/Deb
 ```bash 
 cd ..
 cd build-xplus
-cp -vfr Debug/libEntitiesMP.so ../../Mods/XPLUS/Bin
-cp -vfr Debug/libGameMP.so ../../Mods/XPLUS/Bin
+cp -vfr Debug/libEntities.so ../../Mods/XPLUS/Bin
+cp -vfr Debug/libGame.so ../../Mods/XPLUS/Bin
 cd ../../../../
 ```
 #### Building SamTSE and SamTSE XPLUS on 64-bit OS:
@@ -123,8 +123,8 @@ Place the resulting libraries libEntities.so and libGame.so from build-xplus/Deb
 ```bash 
 cd ..
 cd build-xplus
-cp -vfr Debug/libEntities.so ../../Mods/XPLUS/Bin
-cp -vfr Debug/libGame.so ../../Mods/XPLUS/Bin
+cp -vfr Debug/libEntitiesMP.so ../../Mods/XPLUS/Bin
+cp -vfr Debug/libGameMP.so ../../Mods/XPLUS/Bin
 cd ../../../../
 ```
 #### Building SamTSE and SamTSE XPLUS on 32-bit OS:
