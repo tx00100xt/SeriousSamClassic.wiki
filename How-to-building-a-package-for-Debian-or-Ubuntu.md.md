@@ -534,7 +534,8 @@ for var in a b c; do wget https://github.com/tx00100xt/serioussam-mods/raw/main/
 tar -xJvpf SamTFE-XPLUS.tar.xz
 cp -vfr Mods/* ~/.local/share/Serious-Engine/serioussam
 rm -rf Mods
-``````bash
+```
+```bash
 tar -xJvpf SamTSE-XPLUS.tar.xz
 cp -vfr Mods/* ~/.local/share/Serious-Engine/serioussamse
 rm -rf Mods
