@@ -259,6 +259,10 @@ nano -w postinst
 set -e
 HOME_DIR=$(cat /etc/passwd | grep $USER | sed 's|.*::||' | sed -r 's/:.+//')
 echo $HOME_DIR
+mkdir $HOME_DIR $HOME_DIR/.local/share/Serious-Engine
+mkdir $HOME_DIR $HOME_DIR/.local/share/Serious-Engine/serioussam
+mkdir $HOME_DIR $HOME_DIR/.local/share/Serious-Engine/serioussamse
+chown -R $USER:$USER $HOME_DIR/.local/share/Serious-Engine
 cp -rf /usr/share/serioussam/SE1_10b.gro $HOME_DIR/.local/share/Serious-Engine/serioussam
 cp -rf /usr/share/serioussamse/SE1_10b.gro $HOME_DIR/.local/share/Serious-Engine/serioussamse
 set -e
@@ -370,8 +374,8 @@ If you have a digital copy of the game on Steam then the resources can be found 
 
 ```bash 
 cd SeriousSamClassic
-cp -vfr "~/.local/share/Steam/SteamApps/common/Serious Sam Classic The First Encounter/"{*.gro,Levels,Help} SamTFE/
-cp -vfr "~/.local/share/Steam/SteamApps/common/Serious Sam Classic The Second Encounter/"{*.gro,Levels,Help} SamTSE/
+cp -vfr "~/.local/share/Steam/SteamApps/common/Serious Sam Classic The First Encounter/"{*.gro,Levels,Help} ~/.local/share/Serious-Engine/serioussam
+cp -vfr "~/.local/share/Steam/SteamApps/common/Serious Sam Classic The Second Encounter/"{*.gro,Levels,Help} ~/.local/share/Serious-Engine/serioussamse
 ```
 
 #### GOG version.
@@ -383,17 +387,17 @@ sudo apt-get install innoextract
 ```
 
 Copy files "setup_serious_sam_the_first_encounter_2.0.0.10.exe" and "setup_serious_sam_the_second_encounter_2.1.0.8.exe" 
-to a directory SeriousSamClassic and run the following commands:
+to a home directory and run the following commands:
 
 ```bash 
-cd SeriousSamClassic
+cd ~/.
 innoextract --gog setup_serious_sam_the_first_encounter_2.0.0.10.exe
-cp -vfr "app/"{*.gro,Levels,Help} SamTFE/
+cp -vfr "app/"{*.gro,Levels,Help} ~/.local/share/Serious-Engine/serioussam
 rm setup_serious_sam_the_first_encounter_2.0.0.10.exe
 rm -rf app
 rm -rf tmp
 innoextract --gog setup_serious_sam_the_second_encounter_2.1.0.8.exe
-cp -vfr "app/"{*.gro,Levels,Help} SamTSE/
+cp -vfr "app/"{*.gro,Levels,Help} ~/.local/share/Serious-Engine/serioussamse
 rm setup_serious_sam_the_first_encounter_2.0.0.10.exe
 rm -rf app
 rm -rf tmp
@@ -403,7 +407,7 @@ rm -rf commonappdata
 
 If you bought a physical copy of the game and you have an ISO of your disk, you can unpack the resources with the any archive manager. 
 Game resources are located in the Install directory of the disk. Just copy all the *.gro files from there, 
-as well as the Levels directory to directories SeriousSamClassic/SamTFE and SeriousSamClassic/SamTSE, respectively, for games Serious Sam: The First Encounter and Serious Sam: The Second Encounter.
+as well as the Levels directory to directories ~/.local/share/Serious-Engine/serioussam and ~/.local/share/Serious-Engine/serioussamse, respectively, for games Serious Sam: The First Encounter and Serious Sam: The Second Encounter.
 
 #### Launching the game.
 
