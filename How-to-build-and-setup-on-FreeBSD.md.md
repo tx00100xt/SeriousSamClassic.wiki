@@ -61,15 +61,15 @@ Place the resulting binaries and libraries from build and build/Debug into the S
 ```bash 
 cd ..
 cd build
-cp SamTFE/Bin
-cp SamTFE/Bin
+cp -vfr Debug/*.so ../../Bin
+cp -vfr {SeriousSam,DedicatedServer,MakeFONT} ../../Bin
 ```
 Place the resulting libraries libEntities.so and libGame.so from build-xplus/Debug into the SamTFE/Mods/XPLUS/Bin folder
 ```bash 
 cd ..
 cd build-xplus
-cp SamTFE/Bin
-cp SamTFE/Bin
+cp -vfr Debug/libEntities.so ../../Mods/XPLUS/Bin
+cp -vfr Debug/libGame.so ../../Mods/XPLUS/Bin
 cd ../../../../
 ```
 #### Building SamTSE and SamTSE XPLUS:
@@ -92,15 +92,15 @@ Place the resulting binaries and libraries from build and build/Debug into the S
 ```bash 
 cd ..
 cd build
-cp SamTFE/Bin
-cp SamTFE/Bin
+cp -vfr Debug/*.so ../../Bin
+cp -vfr {SeriousSam,DedicatedServer,MakeFONT} ../../Bin
 ```
-Place the resulting libraries libEntities.so and libGame.so from build-xplus/Debug into the SamTFE/Mods/XPLUS/Bin folder
+Place the resulting libraries libEntitiesMP.so and libGameMP.so from build-xplus/Debug into the SamTFE/Mods/XPLUS/Bin folder
 ```bash 
 cd ..
 cd build-xplus
-cp SamTFE/Bin
-cp SamTFE/Bin
+cp -vfr Debug/libEntitiesMP.so ../../Mods/XPLUS/Bin
+cp -vfr Debug/libGameMP.so ../../Mods/XPLUS/Bin
 cd ../../../../
 ```
 #### Build for SeriousSamAlphaRemake:
@@ -114,8 +114,8 @@ make -j8
 ```
 Place the resulting libraries libEntities.so and libGame.so from build/Debug into the SamTFE/Mods/SSA/Bin folder
 ```bash 
-cp SamTFE/Bin
-cp SamTFE/Bin
+cp -vfr Debug/libEntities.so ../../Mods/SSA/Bin
+cp -vfr Debug/libGame.so ../../Mods/SSA/Bin
 cd ../../../../
 ```
 #### Game resources
