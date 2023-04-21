@@ -261,6 +261,7 @@ nano -w postinst
 set -e
 HOME_DIR=$(cat /etc/passwd | grep $USER | sed 's|.*::||' | sed -r 's/:.+//')
 echo $HOME_DIR
+rm -rf $HOME_DIR/.local/share/Serious-Engine
 mkdir $HOME_DIR $HOME_DIR/.local/share/Serious-Engine
 mkdir $HOME_DIR $HOME_DIR/.local/share/Serious-Engine/serioussam
 mkdir $HOME_DIR $HOME_DIR/.local/share/Serious-Engine/serioussamse
