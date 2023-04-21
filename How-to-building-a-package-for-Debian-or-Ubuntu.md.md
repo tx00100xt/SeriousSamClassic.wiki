@@ -246,10 +246,12 @@ Section: games
 Priority: optional
 Installed-Size: 12600
 Maintainer: tx00100xt <tx00100xt@yandex.ru>
+Architecture: amd64
 Homepage: https://github.com/tx00100xt/SeriousSamClassic.git
 Pre-Depends:
+Conflicts: serioussamclassic-vk
 Recommends: mangohud
-Depends: glibc (>= 2.24), sdl2, libvorbis, zlib, zenity
+Depends: libc6 (>= 2.28), libsdl2-2.0-0 (>= 2.0.6), libstdc++6 (>= 5), zlib1g (>= 1:1.1.4), libvorbisfile3
 Description: Open source game engine version developed by Croteam for Serious Sam Classic (Windows, Linux, FreeBSD, Raspberry Pi OS)
 ```
 
@@ -257,28 +259,28 @@ Description: Open source game engine version developed by Croteam for Serious Sa
 nano -w postinst
 chmod a+x postinst
 ```
-<pre>
+```bash
 #!/bin/bash
 set -e
 HOME_DIR=$(cat /etc/passwd | grep $USER |  sed -r 's!^[^/]+!!' | sed -r 's/:.+//')
 echo $HOME_DIR
 rm -rf $HOME_DIR/.local/share/Serious-Engine
-mkdir $HOME_DIR $HOME_DIR/.local/share/Serious-Engine
-mkdir $HOME_DIR $HOME_DIR/.local/share/Serious-Engine/serioussam
-mkdir $HOME_DIR $HOME_DIR/.local/share/Serious-Engine/serioussamse
-chown -R $USER:$USER $HOME_DIR/.local/share/Serious-Engine
+mkdir $HOME_DIR/.local/share/Serious-Engine
+mkdir $HOME_DIR/.local/share/Serious-Engine/serioussam
+mkdir $HOME_DIR/.local/share/Serious-Engine/serioussamse
 cp -rf /usr/share/serioussam/SE1_10b.gro $HOME_DIR/.local/share/Serious-Engine/serioussam
 cp -rf /usr/share/serioussamse/SE1_10b.gro $HOME_DIR/.local/share/Serious-Engine/serioussamse
+chown -R $USER:$USER $HOME_DIR/.local/share/Serious-Engine
 set -e
 if [ "$1" = "configure" ] && [ -x "`which update-menus 2>/dev/null`" ] ; then update-menus ; fi
 if [ "$1" = "configure" ] && [ -x "`which update-desktop-database 2>/dev/null`" ] ; then update-desktop-database ; fi
-</pre>
+```
 
 ```bash
 nano -w postrm
 chmod a+x postrm
 ```
-<pre>
+```bash
 #!/bin/bash
 set -e
 HOME_DIR=$(cat /etc/passwd | grep $USER |  sed -r 's!^[^/]+!!' | sed -r 's/:.+//')
@@ -287,8 +289,8 @@ rm -rf $HOME_DIR/.local/share/Serious-Engine/serioussam/SE1_10b.gro
 rm -rf $HOME_DIR/.local/share/Serious-Engine/serioussamse/SE1_10b.gro
 set -e
 if [ -x "`which update-menus 2>/dev/null`" ] ; then update-menus ; fi
-if [ -x "`which update-desktop-database 2>/dev/null`" ] ; then update-desktop-datab
-</pre>
+if [ -x "`which update-desktop-database 2>/dev/null`" ] ; then update-desktop-database ; fi
+```
 
 ```bash
 cd ..
@@ -383,10 +385,11 @@ Section: games
 Priority: optional
 Installed-Size: 12600
 Maintainer: tx00100xt <tx00100xt@yandex.ru>
-Homepage: https://github.com/tx00100xt/SeriousSamClassic.git
-Pre-Depends: serioussamclassic
+Architecture: amd64
+Homepage: https://github.com/tx00100xt/SeriousSamClassic-VK.git
+Pre-Depends:
 Recommends: mangohud
-Depends: glibc (>= 2.24), sdl2, libvorbis, zlib, zenity
+Depends: libc6 (>= 2.28), libsdl2-2.0-0 (>= 2.0.6), libstdc++6 (>= 5), zlib1g (>= 1:1.1.4), libvorbisfile3, serioussamclassic | serioussamclassic-vk
 Description: Open source nodifications based on game engine version developed by Croteam for Serious Sam Classic (Windows, Linux, FreeBSD, Raspberry Pi OS)
 ```
 
@@ -407,7 +410,7 @@ nano -w postrm
 #!/bin/bash
 set -e
 if [ -x "`which update-menus 2>/dev/null`" ] ; then update-menus ; fi
-if [ -x "`which update-desktop-database 2>/dev/null`" ] ; then update-desktop-datab
+if [ -x "`which update-desktop-database 2>/dev/null`" ] ; then update-desktop-database ; fi
 </pre>
 
 Let's calculate the md5 sums of the files in the package.
@@ -458,10 +461,11 @@ Section: games
 Priority: optional
 Installed-Size: 12600
 Maintainer: tx00100xt <tx00100xt@yandex.ru>
-Homepage: https://github.com/tx00100xt/SeriousSamClassic.git
-Pre-Depends: serioussamclassic
+Architecture: amd64
+Homepage: https://github.com/tx00100xt/SeriousSamAlphaRemake.git
+Pre-Depends:
 Recommends: mangohud
-Depends: glibc (>= 2.24), sdl2, libvorbis, zlib, zenity
+Depends: libc6 (>= 2.28), libsdl2-2.0-0 (>= 2.0.6), libstdc++6 (>= 5), zlib1g (>= 1:1.1.4), libvorbisfile3, serioussamclassic | serioussamclassic-vk
 Description: Open source nodifications based on game engine version developed by Croteam for Serious Sam Classic (Windows, Linux, FreeBSD, Raspberry Pi OS)
 ```
 
@@ -482,7 +486,7 @@ nano -w postrm
 #!/bin/bash
 set -e
 if [ -x "`which update-menus 2>/dev/null`" ] ; then update-menus ; fi
-if [ -x "`which update-desktop-database 2>/dev/null`" ] ; then update-desktop-datab
+if [ -x "`which update-desktop-database 2>/dev/null`" ] ; then update-desktop-database ; fi
 </pre>
 
 Let's calculate the md5 sums of the files in the package.
