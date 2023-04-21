@@ -215,7 +215,7 @@ mkdir serioussamclassic-1.10.4-1_buster13_amd64
 cd serioussamclassic-1.10.4-1_buster13_amd64
 mkdir {DEBIAN,usr,usr/bin,usr/share,usr/share/serioussam,usr/share/serioussamse,usr/share/applications}
 mkdir {usr/lib,usr/lib/x86_64-linux-gnu,usr/lib/x86_64-linux-gnu/serioussam,usr/lib/x86_64-linux-gnu/serioussamse}
-mkdir {usr/icon,usr/icon/hicolor,usr/icon/hicolor/32x32,usr/icon/hicolor/32x32/apps,,usr/icon/hicolor/48x48,usr/icon/hicolor/48x48/apps}
+mkdir {usr/share/icons,usr/share/icons/hicolor,usr/share/icons/hicolor/32x32,usr/share/icons/hicolor/32x32/apps,,usr/share/icons/hicolor/48x48,usr/share/icons/hicolor/48x48/apps}
 cd ..
 ```
 Let's copy the compiled files and data files.
