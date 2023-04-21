@@ -337,12 +337,12 @@ Assign file permissions
 
 ```bash
 cd ../
-chown -R root:root serioussamclassic-1.10.4-1_buster13_amd6
+sudo chown -R root:root serioussamclassic-1.10.4-1_buster13_amd6
 ```
 Let's build a deb package.
 
 ```bash
-dpkg-deb --build serioussamclassic-1.10.4-1_buster13_amd64
+sudo dpkg-deb --build serioussamclassic-1.10.4-1_buster13_amd64
 ```
 Now let's build deb packages for modifications
 
@@ -416,12 +416,12 @@ Assign file permissions
 
 ```bash
 cd ../
-chown -R root:root serioussamclassic-xplus-1.10.4-1_buster13_amd6
+sudo chown -R root:root serioussamclassic-xplus-1.10.4-1_buster13_amd6
 ```
 Let's build a deb package.
 
 ```bash
-dpkg-deb --build serioussamclassic-xplus-1.10.4-1_buster13_amd64
+sudo dpkg-deb --build serioussamclassic-xplus-1.10.4-1_buster13_amd64
 ```
 #### serioussamclassic-alpha:
 
@@ -491,12 +491,12 @@ Assign file permissions
 
 ```bash
 cd ../
-chown -R root:root serioussamclassic-alpha-1.10.4-1_buster13_amd6
+sudo chown -R root:root serioussamclassic-alpha-1.10.4-1_buster13_amd6
 ```
 Let's build a deb package.
 
 ```bash
-dpkg-deb --build serioussamclassic-alpha-1.10.4-1_buster13_amd64
+sudo dpkg-deb --build serioussamclassic-alpha-1.10.4-1_buster13_amd64
 ```
 
 You can use gdebi-gtk to install the package.
