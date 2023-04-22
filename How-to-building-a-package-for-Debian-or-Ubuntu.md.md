@@ -285,7 +285,7 @@ chmod 775 postrm
 #!/bin/bash
 set -e
 HOME_DIR=$(cat /etc/passwd | grep $USER |  sed -r 's!^[^/]+!!' | sed -r 's/:.+//')
-echo $HOME_DIR
+if [ $USER = "root" ] ; then HOME_DIR=$(cat /etc/passwd | grep $SUDO_USER |  sed -r 's!^[^/]+!!' | sed -r 's/:.+//') ; fi
 rm -rf $HOME_DIR/.local/share/Serious-Engine/serioussam/SE1_10b.gro
 rm -rf $HOME_DIR/.local/share/Serious-Engine/serioussamse/SE1_10b.gro
 set -e
