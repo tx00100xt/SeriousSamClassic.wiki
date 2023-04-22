@@ -507,12 +507,12 @@ Assign file permissions
 
 ```bash
 cd ../
-sudo chown -R root:root serioussamclassic-alpha-1.10.4-1_buster13_amd64
+sudo chown -R root:root serioussamclassic-alpha-1.5.1-1_buster13_amd64
 ```
 Let's build a deb package.
 
 ```bash
-sudo dpkg-deb --build serioussamclassic-alpha-1.10.4-1_buster13_amd64
+sudo dpkg-deb --build serioussamclassic-alpha-1.5.1-1_buster13_amd64
 ```
 
 You can use gdebi-gtk to install the package.
