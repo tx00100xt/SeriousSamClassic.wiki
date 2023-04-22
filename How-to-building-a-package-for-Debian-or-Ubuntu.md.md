@@ -444,13 +444,13 @@ cd ..
 ```
 Let's copy the compiled files and data files.
 ```bash
-cp -vfr SSeriousSamAlphaRemake/Sources/build/Debug/*.so serioussamclassic-alpha-1.5.1-1_buster13_amd64/usr/lib/x86_64-linux-gnu/serioussam/Mods/SSA
+cp -vfr SeriousSamAlphaRemake/Sources/build/Debug/*.so serioussamclassic-alpha-1.5.1-1_buster13_amd64/usr/lib/x86_64-linux-gnu/serioussam/Mods/SSA
 ```
 Since the Alpha Remake modification contains mp3 files, you need to create a symbolic link to library amp11lib.
 ```bash
 cd serioussamclassic-alpha-1.5.1-1_buster13_amd64/usr/lib/x86_64-linux-gnu/serioussam/Mods/SSA
 ln -sf ../../amp11lib.so amp11lib.so
-cd ../../../../../../
+cd ../../../../../../../
 ```
 
 Now let's create the files to create the deb package.
