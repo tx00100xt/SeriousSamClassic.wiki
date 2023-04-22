@@ -184,8 +184,8 @@ If you have a digital copy of the game on Steam then the resources can be found 
 
 ```bash 
 cd SeriousSamClassic
-cp -vfr "~/.local/share/Steam/SteamApps/common/Serious Sam Classic The First Encounter/"{*.gro,Levels,Help} SamTFE/
-cp -vfr "~/.local/share/Steam/SteamApps/common/Serious Sam Classic The Second Encounter/"{*.gro,Levels,Help} SamTSE/
+cp -vfr "~/.local/share/Steam/SteamApps/common/Serious Sam Classic The First Encounter/"{*.gro,Levels,Help} SamTFE
+cp -vfr "~/.local/share/Steam/SteamApps/common/Serious Sam Classic The Second Encounter/"{*.gro,Levels,Help} SamTSE
 ```
 
 #### GOG version.
@@ -202,12 +202,12 @@ to a directory SeriousSamClassic and run the following commands:
 ```bash 
 cd SeriousSamClassic
 innoextract --gog setup_serious_sam_the_first_encounter_2.0.0.10.exe
-cp -vfr "app/"{*.gro,Levels,Help} SamTFE/
+cp -vfr "app/"{*.gro,Levels,Help} SamTFE
 rm setup_serious_sam_the_first_encounter_2.0.0.10.exe
 rm -rf app
 rm -rf tmp
 innoextract --gog setup_serious_sam_the_second_encounter_2.1.0.8.exe
-cp -vfr "app/"{*.gro,Levels,Help} SamTSE/
+cp -vfr "app/"{*.gro,Levels,Help} SamTSE
 rm setup_serious_sam_the_first_encounter_2.0.0.10.exe
 rm -rf app
 rm -rf tmp
