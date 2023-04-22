@@ -134,7 +134,7 @@ If you chose the first recommended option, set it to:
 If you have chosen the second recommended option, then add additional lines to the post install script:
 <pre>
 HOME_DIR=$(cat /etc/passwd | grep $USER |  sed -r 's!^[^/]+!!' | sed -r 's/:.+//')
-echo $HOME_DIR
+if [ $USER = "root" ] ; then HOME_DIR=$(cat /etc/passwd | grep $SUDO_USER |  sed -r 's!^[^/]+!!' | sed -r 's/:.+//') ; fi
 cp -rf /usr/share/serioussam/SE1_10b.gro $HOME_DIR/.local/share/Serious-Engine/serioussam
 cp -rf /usr/share/serioussamse/SE1_10b.gro $HOME_DIR/.local/share/Serious-Engine/serioussamse
 </pre>
@@ -263,14 +263,15 @@ chmod 775 postinst
 #!/bin/bash
 set -e
 HOME_DIR=$(cat /etc/passwd | grep $USER |  sed -r 's!^[^/]+!!' | sed -r 's/:.+//')
-echo $HOME_DIR
+if [ $USER = "root" ] ; then HOME_DIR=$(cat /etc/passwd | grep $SUDO_USER |  sed -r 's!^[^/]+!!' | sed -r 's/:.+//') ; fi
 rm -rf $HOME_DIR/.local/share/Serious-Engine
 mkdir $HOME_DIR/.local/share/Serious-Engine
 mkdir $HOME_DIR/.local/share/Serious-Engine/serioussam
 mkdir $HOME_DIR/.local/share/Serious-Engine/serioussamse
 cp -rf /usr/share/serioussam/SE1_10b.gro $HOME_DIR/.local/share/Serious-Engine/serioussam
 cp -rf /usr/share/serioussamse/SE1_10b.gro $HOME_DIR/.local/share/Serious-Engine/serioussamse
-chown -R $USER:$USER $HOME_DIR/.local/share/Serious-Engine
+if [ $USER = "root" ] ; then chown -R $SUDO_USER:$SUDO_USER $HOME_DIR/.local/share/Serious-Engine ; fi
+if [ $USER != "root" ] ; then chown -R $USER:$USER $HOME_DIR/.local/share/Serious-Engine ; fi
 set -e
 if [ "$1" = "configure" ] && [ -x "`which update-menus 2>/dev/null`" ] ; then update-menus ; fi
 if [ "$1" = "configure" ] && [ -x "`which update-desktop-database 2>/dev/null`" ] ; then update-desktop-database ; fi
