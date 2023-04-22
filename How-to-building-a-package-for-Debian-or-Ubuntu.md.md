@@ -365,8 +365,10 @@ cd ..
 Let's copy the compiled files and data files.
 ```bash
 cd SeriousSamClassic
-cp -vfr SamTFE/Sources/build-xplus/Debug/*.so ../serioussamclassic-xplus-1.10.4-1_buster13_amd64/usr/lib/x86_64-linux-gnu/serioussam/Mods/XPLUS
-cp -vfr SamTSE/Sources/build-xplus/Debug/*.so ../serioussamclassic-xplus-1.10.4-1_buster13_amd64/usr/lib/x86_64-linux-gnu/serioussamse/Mods/XPLUS
+cp -vfr SamTFE/Sources/build-xplus/Debug/libGame.so ../serioussamclassic-xplus-1.10.4-1_buster13_amd64/usr/lib/x86_64-linux-gnu/serioussam/Mods/XPLUS
+cp -vfr SamTFE/Sources/build-xplus/Debug/libEntities.so ../serioussamclassic-xplus-1.10.4-1_buster13_amd64/usr/lib/x86_64-linux-gnu/serioussam/Mods/XPLUS
+cp -vfr SamTSE/Sources/build-xplus/Debug/libGameMP.so ../serioussamclassic-xplus-1.10.4-1_buster13_amd64/usr/lib/x86_64-linux-gnu/serioussamse/Mods/XPLUS
+cp -vfr SamTSE/Sources/build-xplus/Debug/libEntitiesMP.so ../serioussamclassic-xplus-1.10.4-1_buster13_amd64/usr/lib/x86_64-linux-gnu/serioussamse/Mods/XPLUS
 cd ..
 ```
 Now let's create the files to create the deb package.
