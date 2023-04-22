@@ -517,6 +517,8 @@ sudo dpkg-deb --build serioussamclassic-alpha-1.5.1-1_buster13_amd64
 
 You can use gdebi-gtk to install the package.
 
+![gdebi](https://i121.fastpic.org/big/2023/0422/13/118c62414b52ab8bdaca0bc6cb821513.jpeg)
+
 ### Modifications resources
 
 #### Getting Aplha Remake Data
@@ -609,6 +611,8 @@ or
 serioussamse
 ```
 
-You can also use the launch of the game through the menu:
+You can also use the launch of the game through the menu.
+After installing the packages and copying all the data, you can check what we got.
 
-![menu](https://i121.fastpic.org/big/2023/0419/84/4e2b3b142ef10cdb822d006f9e661084.jpeg)
+![alpha1](https://i121.fastpic.org/big/2023/0422/fe/c2f7001fb0a2435d9e207c3e3f5613fe.jpeg)
+![alpha2](https://i121.fastpic.org/big/2023/0422/89/52187fef5b1e91b0757a71b70ba0a089.jpeg)
