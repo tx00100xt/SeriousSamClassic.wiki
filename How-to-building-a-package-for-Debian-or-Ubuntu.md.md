@@ -449,7 +449,7 @@ cp -vfr SeriousSamAlphaRemake/Sources/build/Debug/*.so serioussamclassic-alpha-1
 Since the Alpha Remake modification contains mp3 files, you need to create a symbolic link to library amp11lib.
 ```bash
 cd serioussamclassic-alpha-1.5.1-1_buster13_amd64/usr/lib/x86_64-linux-gnu/serioussam/Mods/SSA
-ln -sf ../../amp11lib.so amp11lib.so
+ln -sf ../../libamp11lib.so libamp11lib.so
 cd ../../../../../../../
 ```
 
