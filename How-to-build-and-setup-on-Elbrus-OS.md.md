@@ -10,7 +10,7 @@ git clone https://github.com/tx00100xt/SeriousSamAlphaRemake.git
 В файлах SeriousSamClassic/SamTFE/Sources/CMakeLists.txt , SeriousSamClassic/SamTFE/Sources/CMakeLists.txt и
 SeriousSamAlphaRemake/Sources/CMakeLists.txt можно заменить march=native на mtune=[<Модель>](https://www.altlinux.org/Модели_процессоров_Эльбрус) и выставить оптимизацию [-O3](https://www.altlinux.org/Эльбрус/оптимизация)
 
-#### Потом получим архивы с контентом модов и распакуем их в клонированый репозиторий.
+#### Потом получим архивы с контентом модов и распакуем их в клонированный репозиторий.
 
 Получим данные для модификации Serious Sam Alpha Remake:
 
@@ -33,7 +33,7 @@ for var in a b c; do wget https://github.com/tx00100xt/serioussam-mods/raw/main/
 tar -xJvpf SamTSE-XPLUS.tar.xz -C SamTSE
 ```
 
-#### Далее соберём исполняемые файли и библиотеки для игры Serious Sam The First Encounter вместе с модификацией XPLUS:
+#### Далее соберём исполняемые файлы и библиотеки для игры Serious Sam The First Encounter вместе с модификацией XPLUS:
 
 ```bash 
 cd SeriousSamClassic/SamTFE/Sources
@@ -54,7 +54,7 @@ make -j8
 Получившиеся бинарники и библиотеки из build и build/Debug поместить в папку SamTFE/Bin  
 Получившиеся библиотеки libEntities.so и libGame.so из build-xplus/Debug поместить в папку SamTFE/Mods/XPLUS/Bin.
 
-#### Далее соберём исполняемые файли и библиотеки для игры Serious Sam The Second Encounter вместе с модификацией XPLUS:
+#### Далее соберём исполняемые файлы и библиотеки для игры Serious Sam The Second Encounter вместе с модификацией XPLUS:
 
 ```bash 
 cd SeriousSamClassic/SamTSE/Sources
@@ -75,7 +75,7 @@ make -j8
 Получившиеся бинарники и библиотеки из build и build/Debug поместить в папку SamTSE/Bin  
 Получившиеся библиотеки libEntitiesMP.so и libGameMP.so из build-xplus/Debug поместить в папку SamTSE/Mods/XPLUS/Bin
 
-#### Далее соберём  и библиотеки для модификациии Serious Sam Alpha Remake:
+#### Далее соберём  и библиотеки для модификации Serious Sam Alpha Remake:
 
 ```bash 
 cd SeriousSamAlphaRemake/Sources
@@ -99,8 +99,8 @@ make -j8
 
 ```bash 
 cd SeriousSamClassic
-cp -vfr "~/.local/share/Steam/SteamApps/common/Serious Sam Classic The First Encounter/"{*.gro,Levels,Help} SamTFE/
-cp -vfr "~/.local/share/Steam/SteamApps/common/Serious Sam Classic The Second Encounter/"{*.gro,Levels,Help} SamTSE/
+cp -vfr "~/.local/share/Steam/SteamApps/common/Serious Sam Classic The First Encounter/"{*.gro,Levels,Help} SamTFE
+cp -vfr "~/.local/share/Steam/SteamApps/common/Serious Sam Classic The Second Encounter/"{*.gro,Levels,Help} SamTSE
 ```
 ##### GOG-версия.
 
@@ -109,12 +109,12 @@ cp -vfr "~/.local/share/Steam/SteamApps/common/Serious Sam Classic The Second En
 ```bash 
 cd SeriousSamClassic
 innoextract --gog setup_serious_sam_the_first_encounter_2.0.0.10.exe
-cp -vfr "app/"{*.gro,Levels,Help} SamTFE/
+cp -vfr "app/"{*.gro,Levels,Help} SamTFE
 rm setup_serious_sam_the_first_encounter_2.0.0.10.exe
 rm -rf app
 rm -rf tmp
 innoextract --gog setup_serious_sam_the_second_encounter_2.1.0.8.exe
-cp -vfr "app/"{*.gro,Levels,Help} SamTSE/
+cp -vfr "app/"{*.gro,Levels,Help} SamTSE
 rm setup_serious_sam_the_first_encounter_2.0.0.10.exe
 rm -rf app
 rm -rf tmp
@@ -138,4 +138,4 @@ run_game.sh
 ```bash
 run_game_hud.sh
 ```
-если вам нужнен мониторинг MangoHUD.
+если вам нужен мониторинг MangoHUD.
