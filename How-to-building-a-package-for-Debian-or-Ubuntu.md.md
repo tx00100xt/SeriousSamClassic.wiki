@@ -356,7 +356,7 @@ Create directories for the package being created.
 ```bash 
 mkdir serioussamclassic-xplus-1.10.4-1_buster13_amd64
 cd serioussamclassic-xplus-1.10.4-1_buster13_amd64
-mkdir {DEBIAN,usr,usr/lib,usr/lib,usr/lib/x86_64-linux-gnu}
+mkdir {DEBIAN,usr,usr/lib,usr/lib/x86_64-linux-gnu}
 mkdir {usr/lib/x86_64-linux-gnu/serioussam,usr/lib/x86_64-linux-gnu/serioussamse}
 mkdir {usr/lib/x86_64-linux-gnu/serioussam/Mods,usr/lib/x86_64-linux-gnu/serioussam/Mods/XPLUS}
 mkdir {usr/lib/x86_64-linux-gnu/serioussamse/Mods,usr/lib/x86_64-linux-gnu/serioussamse/Mods/XPLUS}
@@ -433,7 +433,7 @@ Create directories for the package being created.
 ```bash 
 mkdir serioussamclassic-alpha-1.5.1-1_buster13_amd64
 cd serioussamclassic-alpha-1.5.1-1_buster13_amd64
-mkdir {DEBIAN,usr,usr/lib,usr/lib,usr/lib/x86_64-linux-gnu,usr/lib/x86_64-linux-gnu/serioussam}
+mkdir {DEBIAN,usr,usr/lib,usr/lib/x86_64-linux-gnu,usr/lib/x86_64-linux-gnu/serioussam}
 mkdir {usr/lib/x86_64-linux-gnu/serioussam/Mods,usr/lib/x86_64-linux-gnu/serioussam/Mods/SSA}
 cd ..
 ```
