@@ -557,4 +557,6 @@ sudo virsh net-destroy default
 sudo systemctl stop libvirtd
 sudo systemctl disable libvirtd
 ```
-Now we can use the resulting archive on a real Raspberry PI 3B under the 64-bit Raspberry PI OS operating system.
+Now we can use the resulting archive on a real Raspberry PI 3B under the 64-bit Raspberry PI OS operating system.  
+Also, using the compiled binaries, you can create deb packages by following the instructions:  
+[How to building a package for Debian or Ubuntu](https://github.com/tx00100xt/SeriousSamClassic/wiki/How-to-building-a-package-for-Debian-or-Ubuntu.md)
