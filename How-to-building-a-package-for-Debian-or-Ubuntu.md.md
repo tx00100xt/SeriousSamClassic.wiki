@@ -385,7 +385,6 @@ Section: games
 Priority: optional
 Installed-Size: 12600
 Maintainer: tx00100xt <tx00100xt@yandex.ru>
-Architecture: amd64
 Homepage: https://github.com/tx00100xt/SeriousSamClassic-VK.git
 Pre-Depends:
 Recommends: mangohud
@@ -461,7 +460,6 @@ Section: games
 Priority: optional
 Installed-Size: 12600
 Maintainer: tx00100xt <tx00100xt@yandex.ru>
-Architecture: amd64
 Homepage: https://github.com/tx00100xt/SeriousSamAlphaRemake.git
 Pre-Depends:
 Recommends: mangohud
