@@ -132,12 +132,17 @@ If you chose the first recommended option, set it to:
 /usr/share/serioussamse/SE1_10b.gro - for TSE
 </pre>
 If you have chosen the second recommended option, then add additional lines to the post install script:
-<pre>
-HOME_DIR=$(cat /etc/passwd | grep $USER |  sed -r 's!^[^/]+!!' | sed -r 's/:.+//')
-if [ $USER = "root" ] ; then HOME_DIR=$(cat /etc/passwd | grep $SUDO_USER |  sed -r 's!^[^/]+!!' | sed -r 's/:.+//') ; fi
+```bash 
+USER_NAME=$(logname)
+USER_GROUP=$(id -gn $USER_NAME)
+HOME_DIR=$(cat /etc/passwd | grep $USER_NAME |  sed -r 's!^[^/]+!!' | sed -r 's/:.+//')
+mkdir -p $HOME_DIR/.local/share/Serious-Engine
+mkdir -p $HOME_DIR/.local/share/Serious-Engine/serioussam
+mkdir -p $HOME_DIR/.local/share/Serious-Engine/serioussamse
 cp -rf /usr/share/serioussam/SE1_10b.gro $HOME_DIR/.local/share/Serious-Engine/serioussam
 cp -rf /usr/share/serioussamse/SE1_10b.gro $HOME_DIR/.local/share/Serious-Engine/serioussamse
-</pre>
+chown -R $USER_NAME:$USER_GROUP $HOME_DIR/.local/share/Serious-Engine
+```
 As an example, when creating packages and placing data, we will choose the second option of the recommended location.  
 * Remark: [You can download ready-made deb packages and templates for building deb packages here.](https://github.com/tx00100xt/serioussam-packages)
 
@@ -263,16 +268,15 @@ chmod 775 postinst
 ```bash
 #!/bin/bash
 set -e
-HOME_DIR=$(cat /etc/passwd | grep $USER |  sed -r 's!^[^/]+!!' | sed -r 's/:.+//')
-if [ $USER = "root" ] ; then HOME_DIR=$(cat /etc/passwd | grep $SUDO_USER |  sed -r 's!^[^/]+!!' | sed -r 's/:.+//') ; fi
-rm -rf $HOME_DIR/.local/share/Serious-Engine
-mkdir $HOME_DIR/.local/share/Serious-Engine
-mkdir $HOME_DIR/.local/share/Serious-Engine/serioussam
-mkdir $HOME_DIR/.local/share/Serious-Engine/serioussamse
+USER_NAME=$(logname)
+USER_GROUP=$(id -gn $USER_NAME)
+HOME_DIR=$(cat /etc/passwd | grep $USER_NAME |  sed -r 's!^[^/]+!!' | sed -r 's/:.+//')
+mkdir -p $HOME_DIR/.local/share/Serious-Engine
+mkdir -p $HOME_DIR/.local/share/Serious-Engine/serioussam
+mkdir -p $HOME_DIR/.local/share/Serious-Engine/serioussamse
 cp -rf /usr/share/serioussam/SE1_10b.gro $HOME_DIR/.local/share/Serious-Engine/serioussam
 cp -rf /usr/share/serioussamse/SE1_10b.gro $HOME_DIR/.local/share/Serious-Engine/serioussamse
-if [ $USER = "root" ] ; then chown -R $SUDO_USER:$SUDO_USER $HOME_DIR/.local/share/Serious-Engine ; fi
-if [ $USER != "root" ] ; then chown -R $USER:$USER $HOME_DIR/.local/share/Serious-Engine ; fi
+chown -R $USER_NAME:$USER_GROUP $HOME_DIR/.local/share/Serious-Engine
 set -e
 if [ "$1" = "configure" ] && [ -x "`which update-menus 2>/dev/null`" ] ; then update-menus ; fi
 if [ "$1" = "configure" ] && [ -x "`which update-desktop-database 2>/dev/null`" ] ; then update-desktop-database ; fi
@@ -285,8 +289,8 @@ chmod 775 postrm
 ```bash
 #!/bin/bash
 set -e
-HOME_DIR=$(cat /etc/passwd | grep $USER |  sed -r 's!^[^/]+!!' | sed -r 's/:.+//')
-if [ $USER = "root" ] ; then HOME_DIR=$(cat /etc/passwd | grep $SUDO_USER |  sed -r 's!^[^/]+!!' | sed -r 's/:.+//') ; fi
+USER_NAME=$(logname)
+HOME_DIR=$(cat /etc/passwd | grep $USER_NAME |  sed -r 's!^[^/]+!!' | sed -r 's/:.+//')
 rm -rf $HOME_DIR/.local/share/Serious-Engine/serioussam/SE1_10b.gro
 rm -rf $HOME_DIR/.local/share/Serious-Engine/serioussamse/SE1_10b.gro
 set -e
