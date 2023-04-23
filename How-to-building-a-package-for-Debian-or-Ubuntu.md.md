@@ -138,7 +138,8 @@ if [ $USER = "root" ] ; then HOME_DIR=$(cat /etc/passwd | grep $SUDO_USER |  sed
 cp -rf /usr/share/serioussam/SE1_10b.gro $HOME_DIR/.local/share/Serious-Engine/serioussam
 cp -rf /usr/share/serioussamse/SE1_10b.gro $HOME_DIR/.local/share/Serious-Engine/serioussamse
 </pre>
-As an example, when creating packages and placing data, we will choose the second option of the recommended location.
+As an example, when creating packages and placing data, we will choose the second option of the recommended location.  
+* Remark: [You can download ready-made deb packages and templates for building deb packages here.](https://github.com/tx00100xt/serioussam-packages)
 
 Now that we know how the executable files, libraries and game data should be located, let's start compiling and building packages for Ubuntu/Dedian x86_64.
 
