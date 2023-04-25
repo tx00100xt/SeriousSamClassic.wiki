@@ -684,9 +684,9 @@ rpmbuild/SPECS/serioussamclassic.spec: W: invalid-url Source0: serioussamclassic
 
 #### Build rpm packages:
 ```bash
-rpmbuild -bb serioussamclassic.spec
-rpmbuild -bb serioussamclassic-xplus.spec
-rpmbuild -bb serioussamclassic-alpha.spec
+rpmbuild -bb rpmbuild/SPECS/serioussamclassic.spec
+rpmbuild -bb rpmbuild/SPECS/serioussamclassic-xplus.spec
+rpmbuild -bb rpmbuild/SPECS/serioussamclassic-alpha.spec
 ```
 If it passes without errors, we should find the RPM package in the rpmbuild/RPMS/x86_64 directory, where x86_64 is the package's architecture. Now we exit the user builder and install the packages using the dns install command.
 
