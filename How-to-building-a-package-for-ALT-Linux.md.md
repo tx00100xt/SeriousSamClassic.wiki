@@ -16,7 +16,7 @@
 
 #### Соглашения об именах для исполняемых файлов и библиотек
 
-Внутреннее название игры для Serious Sam The First Encounter — **<span style="color:blue">serioussam</span>**, для Serious Sam The Second Encounter — **<span style="color:blue"> серьезное</span>**.
+Внутреннее название игры для Serious Sam The First Encounter — **<span style="color:blue">serioussam</span>**, для Serious Sam The Second Encounter — **<span style="color:blue">serioussamse</span>**.
 Эти имена изначально приняты в движке и используются, например, в сетевой игре и на мастер-сервере.
 
 #### Расположение исполняемых файлов, библиотек и библиотек модификаций.
@@ -43,7 +43,7 @@
 </pre>
 
 Расположение библиотек модификаций тоже по такому же принципу.
-<пред>
+<pre>
 /usr/lib/"внутреннее название игры"/"имя мода"/
 /usr/lib64/"внутреннее имя игры"/"имя мода"/
 /usr/lib/i386-linux-gnu/"внутреннее имя игры"/"имя мода"/
@@ -99,7 +99,7 @@
 </pre>
 
 Для мода Serious Sam Alpha Remake (SSA):
-<пред>
+<pre>
 /usr/lib64/serioussam/SSA/libGame.so
 /usr/lib64/serioussam/SSA/libEntities.so
 </pre>
@@ -148,7 +148,8 @@ mkdir -p $HOME_DIR/.local/share/Serious-Engine/serioussamse
 cp -rf /usr/share/serioussam/SE1_10b.gro $HOME_DIR/.local/share/Serious-Engine/serioussam
 cp -rf /usr/share/serioussamse/SE1_10b.gro $HOME_DIR/.local/share/Serious-Engine/serioussamse
 chown -R $USER_NAME:$USER_GROUP $HOME_DIR/.local/share/Serious-Engine
-```В качестве примера при создании пакетов и размещении данных мы выберем второй вариант рекомендуемого расположения.
+```
+В качестве примера при создании пакетов и размещении данных мы выберем второй вариант рекомендуемого расположения.
 * Примечание: [Вы можете скачать готовые пакеты rpm и шаблоны для сборки пакетов rpm здесь.](https://github.com/tx00100xt/serioussam-packages)
 
 Теперь, когда мы знаем, как должны располагаться исполняемые файлы, библиотеки и игровые данные, давайте приступим к сборке пакетов rpm для Fedora/CentOS x86_64. Для работы по сборке пакетов лучше использовать отдельный компьютер или виртуальную машину.
