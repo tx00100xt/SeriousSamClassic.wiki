@@ -660,8 +660,8 @@ git clone https://github.com/tx00100xt/SeriousSamAlphaRemake.git serioussamclass
 We remove unnecessary:
 ```bash
 rm -rf serioussamclassic-1.10.4/.gi*
-rm -rf serioussamclassic-1.10.4/.gi*
-rm -rf serioussamclassic-1.10.4/.gi*
+rm -rf serioussamclassic-xplus-1.10.4/.gi*
+rm -rf serioussamclassic-alpha-1.5.1/.gi*
 ```
 We prepare the archive and place it in the rpmbuild/SOURCES directory:
 ```bash
