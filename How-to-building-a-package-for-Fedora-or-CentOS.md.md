@@ -69,7 +69,7 @@ The game executable first loads the engine library, which loads the remaining li
 
 To get output names by convention, use the cmake build key **-DCMAKE_INSTALL_PREFIX:PATH=/usr**
 
-In accordance with the naming convention, we get the following location of the executable files, game libraries Serious Sam The First Encounter and Serious Sam The Second Encounter for Ubuntu/Dedian x86_64:
+In accordance with the naming convention, we get the following location of the executable files, game libraries Serious Sam The First Encounter and Serious Sam The Second Encounter for Fedora/CentOS x86_64:
 
 <pre>
 /usr/bin/serioussam
