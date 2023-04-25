@@ -38,6 +38,8 @@ The game libraries will be searched in the following [directories:](https://gith
 /usr/lib64/"internal game name"/
 /usr/lib/i386-linux-gnu/"internal game name"/
 /usr/lib/x86_64-linux-gnu/"internal game name"/
+/usr/lib/arm-linux-gnueabihf/"internal game name"/
+/usr/lib/aarch64-linux-gnu/"internal game name"/
 </pre>
 
 The location of the libraries of modifications is also on the same principle.
@@ -46,6 +48,8 @@ The location of the libraries of modifications is also on the same principle.
 /usr/lib64/"internal game name"/"Mod name"/
 /usr/lib/i386-linux-gnu/"internal game name"/"Mod name"/
 /usr/lib/x86_64-linux-gnu/"internal game name"/"Mod name"/
+/usr/lib/arm-linux-gnueabihf/"internal game name"/"Mod name"/
+/usr/lib/aarch64-linux-gnu/"internal game name"/"Mod name"/
 </pre>
 
 Game libraries are assigned a suffix defined in file ModEXT.txt
@@ -57,6 +61,8 @@ The game library engine must be located in the standard library search area. In 
 /usr/lib64
 /usr/lib/i386-linux-gnu
 /usr/lib/x86_64-linux-gnu
+/usr/lib/arm-linux-gnueabihf
+/usr/lib/aarch64-linux-gnu
 </pre>
 
 The game executable first loads the engine library, which loads the remaining libraries from the subdirectory with the game's internal name.
@@ -69,33 +75,33 @@ In accordance with the naming convention, we get the following location of the e
 /usr/bin/serioussam
 /usr/bin/serioussam-ded
 /usr/bin/serioussam-mkfont
-/usr/lib/x86_64-linux-gnu/libEngine.so
-/usr/lib/x86_64-linux-gnu/serioussam/libShaders.so
-/usr/lib/x86_64-linux-gnu/serioussam/libGame.so
-/usr/lib/x86_64-linux-gnu/serioussam/libEntities.so
-/usr/lib/x86_64-linux-gnu/serioussam/libamp11lib.so
+/usr/lib64/libEngine.so
+/usr/lib64/serioussam/libShaders.so
+/usr/lib64/serioussam/libGame.so
+/usr/lib64/serioussam/libEntities.so
+/usr/lib64/serioussam/libamp11lib.so
 /usr/bin/serioussamse
 /usr/bin/serioussamse-ded
 /usr/bin/serioussamse-mkfont
-/usr/lib/x86_64-linux-gnu/libEngineMP.so
-/usr/lib/x86_64-linux-gnu/serioussamse/libShaders.so
-/usr/lib/x86_64-linux-gnu/serioussamse/libGameMP.so
-/usr/lib/x86_64-linux-gnu/serioussamse/libEntitiesMP.so
-/usr/lib/x86_64-linux-gnu/serioussamse/libamp11lib.so
+/usr/lib64/libEngineMP.so
+/usr/lib64/serioussamse/libShaders.so
+/usr/lib64/serioussamse/libGameMP.so
+/usr/lib64/serioussamse/libEntitiesMP.so
+/usr/lib64/serioussamse/libamp11lib.so
 </pre>
 
 For mod XPLUS:
 <pre>
-/usr/lib/x86_64-linux-gnu/serioussam/XPLUS/libGame.so
-/usr/lib/x86_64-linux-gnu/serioussam/XPLUS/libEntities.so
-/usr/lib/x86_64-linux-gnu/serioussamse/XPLUS/libGameMP.so
-/usr/lib/x86_64-linux-gnu/serioussamse/XPLUS/libEntitiesMP.so
+/usr/lib64/serioussam/XPLUS/libGame.so
+/usr/lib64/serioussam/XPLUS/libEntities.so
+/usr/lib64/serioussamse/XPLUS/libGameMP.so
+/usr/lib64/serioussamse/XPLUS/libEntitiesMP.so
 </pre>
 
 For mod Serious Sam Alpha Remake (SSA):
 <pre>
-/usr/lib/x86_64-linux-gnu/serioussam/SSA/libGame.so
-/usr/lib/x86_64-linux-gnu/serioussam/SSA/libEntities.so
+/usr/lib64/serioussam/SSA/libGame.so
+/usr/lib64/serioussam/SSA/libEntities.so
 </pre>
 
 #### Location of game data, user data, and data modifications
