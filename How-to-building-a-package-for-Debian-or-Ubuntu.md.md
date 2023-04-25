@@ -38,6 +38,8 @@ The game libraries will be searched in the following [directories:](https://gith
 /usr/lib64/"internal game name"/
 /usr/lib/i386-linux-gnu/"internal game name"/
 /usr/lib/x86_64-linux-gnu/"internal game name"/
+/usr/lib/arm-linux-gnueabihf/"internal game name"/
+/usr/lib/aarch64-linux-gnu/"internal game name"/
 </pre>
 
 The location of the libraries of modifications is also on the same principle.
@@ -46,6 +48,8 @@ The location of the libraries of modifications is also on the same principle.
 /usr/lib64/"internal game name"/"Mod name"/
 /usr/lib/i386-linux-gnu/"internal game name"/"Mod name"/
 /usr/lib/x86_64-linux-gnu/"internal game name"/"Mod name"/
+/usr/lib/arm-linux-gnueabihf/"internal game name"/"Mod name"/
+/usr/lib/aarch64-linux-gnu/"internal game name"/"Mod name"/
 </pre>
 
 Game libraries are assigned a suffix defined in file ModEXT.txt
