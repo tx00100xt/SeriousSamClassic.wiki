@@ -57,6 +57,8 @@ The game library engine must be located in the standard library search area. In 
 /usr/lib64
 /usr/lib/i386-linux-gnu
 /usr/lib/x86_64-linux-gnu
+/usr/lib/arm-linux-gnueabihf
+/usr/lib/aarch64-linux-gnu
 </pre>
 
 The game executable first loads the engine library, which loads the remaining libraries from the subdirectory with the game's internal name.
