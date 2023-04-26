@@ -220,9 +220,7 @@ Summary: Serious Sam Classic native Linux version
 License: GPL2        
 URL: https://github.com/tx00100xt/SeriousSamClassic.git  
 Source0: %{name}-%{version}.tar.gz
-Source1: serioussam.png 
-Source2: serioussam.desktop 
-Source3: serioussamse.desktop               
+Source1: serioussam.png               
 Group: Games
 
 BuildRequires: sed cmake glibc-devel libstdc++-devel
