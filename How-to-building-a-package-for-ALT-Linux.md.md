@@ -205,19 +205,451 @@ cp -rf serioussam.png RPM/SOURCES
 nano -w RPM/SPECS/serioussamclassic.spec
 ```
 ```bash 
-тут будет спек
+%set_verify_elf_method unresolved=relaxed
+Name: serioussamclassic
+Summary: Serious Sam Classic native Linux version
+License: GPL2
+Version: 1.10.4
+Release: alt1
+
+Group: Games/Arcade
+Url: https://github.com/tx00100xt/SeriousSamClassic
+Source: %name-%version.tar.gz
+Source1: serioussam.png
+
+BuildRequires: cmake libstdc++-devel-static rpm-macros-cmake sed
+BuildRequires: zlib-devel libogg-devel libvorbis-devel glibc-devel
+BuildRequires: gcc-c++ python3-dev libSDL2-devel ImageMagick-tools
+Requires: glibc libstdc++ zlib libogg libvorbis libSDL2
+Conflicts: serioussamclassic-vk 
+ExclusiveArch: %ix86 %{arm} x86_64 e2k
+
+%description
+Open source game engine version developed by Croteam for Serious Sam Classic (Windows, Linux, FreeBSD, Raspberry Pi OS)
+Playing Serious Sam: The First and Second Encounter still requires a legitimate copy of
+the game. You can purchase a copy from Steam or your favorite retailer.
+
+Place .gro game files and Levels, Help folders from the Serious Sam installation to:
+$HOME/.local/share/Serious-Engine/serioussam   - for Serious Sam: The First Encounter
+$HOME/.local/share/Serious-Engine/serioussamse - for Serious Sam: The Second Encounter
+
+%prep
+
+%setup
+
+%build
+
+# standart x86_64 build
+%ifarch x86_64
+echo "ALT Linux arch x86_64"
+CMAKE_ARGS="-DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX:PATH=/usr"
+echo "CMAKE_ARGS $CMAKE_ARGS"
+%endif
+
+# standart i586 build
+%ifarch i586
+echo "ALT Linux arch i686"
+CMAKE_ARGS="-DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX:PATH=/usr -DCMAKE_C_FLAGS=-mmmx -DCMAKE_CXX_FLAGS=-mmmx -DUSE_I386_NASM_ASM=TRUE"
+echo "CMAKE_ARGS $CMAKE_ARGS"
+%endif
+
+# for raspberry pi 3b/4
+%ifarch aarch64
+MODEL_PI=$(cat /proc/cpuinfo | grep Model)
+if [[ $MODEL_PI = *"Raspberry Pi 3 Model B"* ]] || [[ $MODEL_PI = *"Raspberry Pi 4"* ]]; then echo $MODEL_PI;
+CMAKE_ARGS="-DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX:PATH=/usr -DUSE_I386_NASM_ASM=FALSE -DRPI4=TRUE"
+echo "CMAKE_ARGS $CMAKE_ARGS"  
+else echo "Unknown model PI"; exit 1; fi
+%endif
+
+# e2k
+%ifarch e2k
+echo "ALT Linux arch x86_64"
+CMAKE_ARGS="-DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX:PATH=/usr"
+echo "CMAKE_ARGS $CMAKE_ARGS"
+%endif
+
+NCPU=`cat /proc/cpuinfo |grep vendor_id |wc -l`
+
+if [[ $NCPU -eq 0 ]]
+then
+  let NCPU='4'
+else
+  let NCPU=$NCPU
+fi
+echo "Cores: $NCPU"
+
+find . -name "CMakeLists.txt" -exec sed -i 's/-march=native/-mtune=generic/g' {} +
+rm -rf ./SamTFE/Sources/%_arch-alt1-linux
+mkdir ./SamTFE/Sources/%_arch-alt1-linux
+cd $_
+cmake .. $CMAKE_ARGS -DTFE=TRUE
+make ecc
+make -j$NCPU
+cd ../../../
+
+find . -name "CMakeLists.txt" -exec sed -i 's/-march=native/-mtune=generic/g' {} +
+rm -rf ./SamTSE/Sources/%_arch-alt1-linux
+mkdir ./SamTSE/Sources/%_arch-alt1-linux
+cd $_
+cmake .. $CMAKE_ARGS
+make ecc
+make -j$NCPU
+cd ../../../
+  sed -i 's/mdl_bFineQuality = 0;/mdl_bFineQuality = 1;/g' "./SamTSE/Scripts/GLSettings/ATI-RPRO.ini"
+
+%install
+mkdir -p %buildroot%_desktopdir
+mkdir -p %buildroot%_bindir
+mkdir -p %buildroot%_libdir/serioussam
+mkdir -p %buildroot%_libdir/serioussamse
+mkdir -p %buildroot%_datadir/serioussam
+mkdir -p %buildroot%_datadir/serioussamse
+
+cat > %buildroot%_desktopdir/serioussam.desktop << EOF
+[Desktop Entry]
+Name=Serious Sam The first Encounter
+Comment=Linux port of Serious Sam Classic The First Encounter
+Exec=serioussam
+TryExec=serioussam
+Icon=serioussam.png
+Terminal=false
+Type=Application
+Categories=Game;
+EOF
+
+cat > %buildroot%_desktopdir/serioussamse.desktop << EOF
+[Desktop Entry]
+Name=Serious Sam The Second Encounter
+Comment=Linux port of Serious Sam Classic The Second Encounter
+Exec=serioussamse
+TryExec=serioussamse
+Icon=serioussam.png
+Terminal=false
+Type=Application
+Categories=Game;
+EOF
+
+# install menu icons
+for N in 16 32 48 64 128;
+do
+convert %SOURCE1 -scale ${N}x${N} $N.png;
+install -D -m 0644 $N.png %buildroot%_iconsdir/hicolor/${N}x${N}/apps/serioussam.png
+done
+
+install -D -m0755 ./SamTFE/Sources/%_arch-alt1-linux/serioussam %buildroot%_bindir
+install -D -m0755 ./SamTFE/Sources/%_arch-alt1-linux/serioussam-ded %buildroot%_bindir
+install -D -m0755 ./SamTFE/Sources/%_arch-alt1-linux/serioussam-mkfont %buildroot%_bindir
+
+install -D -m0755 ./SamTFE/Sources/%_arch-alt1-linux/Debug/libEngine.so %buildroot%_libdir/
+install -D -m0755 ./SamTFE/Sources/%_arch-alt1-linux/Debug/libGame.so %buildroot%_libdir/serioussam
+install -D -m0755 ./SamTFE/Sources/%_arch-alt1-linux/Debug/libEntities.so %buildroot%_libdir/serioussam
+install -D -m0755 ./SamTFE/Sources/%_arch-alt1-linux/Debug/libShaders.so %buildroot%_libdir/serioussam
+install -D -m0755 ./SamTFE/Sources/%_arch-alt1-linux/Debug/libamp11lib.so %buildroot%_libdir/serioussam
+
+install -D -m0755 ./SamTSE/Sources/%_arch-alt1-linux/serioussamse %buildroot%_bindir
+install -D -m0755 ./SamTSE/Sources/%_arch-alt1-linux/serioussamse-ded %buildroot%_bindir
+install -D -m0755 ./SamTSE/Sources/%_arch-alt1-linux/serioussamse-mkfont %buildroot%_bindir
+
+install -D -m0755 ./SamTSE/Sources/%_arch-alt1-linux/Debug/libEngineMP.so %buildroot%_libdir/
+install -D -m0755 ./SamTSE/Sources/%_arch-alt1-linux/Debug/libGameMP.so %buildroot%_libdir/serioussamse
+install -D -m0755 ./SamTSE/Sources/%_arch-alt1-linux/Debug/libEntitiesMP.so %buildroot%_libdir/serioussamse
+install -D -m0755 ./SamTSE/Sources/%_arch-alt1-linux/Debug/libShaders.so %buildroot%_libdir/serioussamse
+install -D -m0755 ./SamTSE/Sources/%_arch-alt1-linux/Debug/libamp11lib.so %buildroot%_libdir/serioussamse
+
+install -D -m0755 ./SamTFE/SE1_10b.gro %buildroot%_datadir/serioussam/
+install -D -m0755 ./SamTFE/SE1_10b.gro %buildroot%_datadir/serioussamse/
+
+%files
+
+%_bindir/serioussam
+%_bindir/serioussam-ded
+%_bindir/serioussam-mkfont
+%_bindir/serioussamse
+%_bindir/serioussamse-ded
+%_bindir/serioussamse-mkfont
+
+%_libdir/libEngine.so
+%_libdir/libEngineMP.so
+%_libdir/serioussam/libGame.so
+%_libdir/serioussam/libEntities.so
+%_libdir/serioussam/libShaders.so
+%_libdir/serioussam/libamp11lib.so
+%_libdir/serioussamse/libGameMP.so
+%_libdir/serioussamse/libEntitiesMP.so
+%_libdir/serioussamse/libShaders.so
+%_libdir/serioussamse/libamp11lib.so
+
+%_datadir/serioussam/SE1_10b.gro
+%_datadir/serioussamse/SE1_10b.gro
+
+%_desktopdir/serioussam.desktop
+%_desktopdir/serioussamse.desktop
+%_iconsdir/hicolor/*/apps/serioussam.png
+
+%post
+
+USER_NAME=$(logname)
+USER_GROUP=$(id -gn $USER_NAME)
+HOME_DIR=$(cat /etc/passwd | grep $USER_NAME |  sed -r 's!^[^/]+!!' | sed -r 's/:.+//')
+mkdir -p $HOME_DIR/.local/share/Serious-Engine
+mkdir -p $HOME_DIR/.local/share/Serious-Engine/serioussam
+mkdir -p $HOME_DIR/.local/share/Serious-Engine/serioussamse
+cp -rf /usr/share/serioussam/SE1_10b.gro $HOME_DIR/.local/share/Serious-Engine/serioussam
+cp -rf /usr/share/serioussamse/SE1_10b.gro $HOME_DIR/.local/share/Serious-Engine/serioussamse
+chown -R $USER_NAME:$USER_GROUP $HOME_DIR/.local/share/Serious-Engine
+update-desktop-database
+
+%postun
+
+USER_NAME=$(logname)
+HOME_DIR=$(cat /etc/passwd | grep $USER_NAME |  sed -r 's!^[^/]+!!' | sed -r 's/:.+//')
+rm -rf $HOME_DIR/.local/share/Serious-Engine/serioussam/SE1_10b.gro
+rm -rf $HOME_DIR/.local/share/Serious-Engine/serioussamse/SE1_10b.gro
+update-desktop-database
+
+%changelog
+* Mon Apr 24 2023 tx00100xt initial SPEC file.
+- 
+
 ```
 ```bash 
 nano -w RPM/SPECS/serioussamclassic-xplus.spec
 ```
 ```bash 
-тут будет спек
+%set_verify_elf_method unresolved=relaxed
+Name: serioussamclassic-xplus
+Summary: Serious Sam Classic native Linux modification
+License: GPL2
+Version: 1.10.4
+Release: alt1
+
+Group: Games/Arcade
+Url: https://github.com/tx00100xt/SeriousSamClassic
+Source: %name-%version.tar.gz
+
+BuildRequires: cmake libstdc++-devel-static rpm-macros-cmake sed
+BuildRequires: zlib-devel libogg-devel libvorbis-devel glibc-devel
+BuildRequires: gcc-c++ python3-dev libSDL2-devel ImageMagick-tools
+Requires: glibc libstdc++ zlib libogg libvorbis libSDL2 
+Requires(pre): /usr/bin/serioussam  /usr/bin/serioussamse
+ExclusiveArch: %ix86 %{arm} x86_64 e2k
+
+%description 
+Open source nodifications based on game engine version developed by Croteam for Serious Sam Classic (Windows, Linux, FreeBSD, Raspberry Pi OS)
+Playing Serious Sam: The First and Second Encounter still requires a legitimate copy of
+the game. You can purchase a copy from Steam or your favorite retailer.
+
+Place .gro game files and Levels, Help folders from the Serious Sam installation to:
+$HOME/.local/share/Serious-Engine/serioussam   - for Serious Sam: The First Encounter
+$HOME/.local/share/Serious-Engine/serioussamse - for Serious Sam: The Second Encounter
+
+Place Mods game files to:
+$HOME/.local/share/Serious-Engine/serioussam/Mods   - for Serious Sam: The First Encounter
+$HOME/.local/share/Serious-Engine/serioussamse/Mods - for Serious Sam: The Second Encounter
+
+%prep
+
+%setup
+
+%build
+
+# standart x86_64 build
+%ifarch x86_64
+echo "ALT Linux arch x86_64"
+CMAKE_ARGS="-DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX:PATH=/usr"
+echo "CMAKE_ARGS $CMAKE_ARGS"
+%endif
+
+# standart i586 build
+%ifarch i586
+echo "ALT Linux arch i686"
+CMAKE_ARGS="-DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX:PATH=/usr -DCMAKE_C_FLAGS=-mmmx -DCMAKE_CXX_FLAGS=-mmmx -DUSE_I386_NASM_ASM=TRUE"
+echo "CMAKE_ARGS $CMAKE_ARGS"
+%endif
+
+# for raspberry pi 3b/4
+%ifarch aarch64
+MODEL_PI=$(cat /proc/cpuinfo | grep Model)
+if [[ $MODEL_PI = *"Raspberry Pi 3 Model B"* ]] || [[ $MODEL_PI = *"Raspberry Pi 4"* ]]; then echo $MODEL_PI;
+CMAKE_ARGS="-DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX:PATH=/usr -DUSE_I386_NASM_ASM=FALSE -DRPI4=TRUE"
+echo "CMAKE_ARGS $CMAKE_ARGS"  
+else echo "Unknown model PI"; exit 1; fi
+%endif
+
+# e2k
+%ifarch e2k
+echo "ALT Linux arch x86_64"
+CMAKE_ARGS="-DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX:PATH=/usr"
+echo "CMAKE_ARGS $CMAKE_ARGS"
+%endif
+
+NCPU=`cat /proc/cpuinfo |grep vendor_id |wc -l`
+
+if [[ $NCPU -eq 0 ]]
+then
+  let NCPU='4'
+else
+  let NCPU=$NCPU
+fi
+echo "Cores: $NCPU"
+
+find . -name "CMakeLists.txt" -exec sed -i 's/-march=native/-mtune=generic/g' {} +
+rm -rf ./SamTFE/Sources/%_arch-alt1-linux
+mkdir ./SamTFE/Sources/%_arch-alt1-linux
+cd $_
+cp -vfr ../Entities/PlayerWeaponsHD.es ../Entities/PlayerWeapons.es
+cmake .. $CMAKE_ARGS -DTFE=TRUE
+make ecc
+make -j$NCPU
+cd ../../../
+
+find . -name "CMakeLists.txt" -exec sed -i 's/-march=native/-mtune=generic/g' {} +
+rm -rf ./SamTSE/Sources/%_arch-alt1-linux
+mkdir ./SamTSE/Sources/%_arch-alt1-linux
+cd $_
+cp -vfr ../EntitiesMP/PlayerWeaponsHD.es ../EntitiesMP/PlayerWeapons.es
+cmake .. $CMAKE_ARGS
+make ecc
+make -j$NCPU
+cd ../../../
+
+%install
+mkdir -p %buildroot%_libdir/{serioussam,serioussam/Mods,serioussam/Mods/XPLUS}
+mkdir -p %buildroot%_libdir/{serioussamse,serioussamse/Mods,serioussamse/Mods/XPLUS}
+
+install -D -m0755 ./SamTFE/Sources/%_arch-alt1-linux/Debug/libGame.so %buildroot%_libdir/serioussam/Mods/XPLUS
+install -D -m0755 ./SamTFE/Sources/%_arch-alt1-linux/Debug/libEntities.so %buildroot%_libdir/serioussam/Mods/XPLUS
+
+install -D -m0755 ./SamTSE/Sources/%_arch-alt1-linux/Debug/libGameMP.so %buildroot%_libdir/serioussamse/Mods/XPLUS
+install -D -m0755 ./SamTSE/Sources/%_arch-alt1-linux/Debug/libEntitiesMP.so %buildroot%_libdir/serioussamse/Mods/XPLUS
+
+%files
+
+%_libdir/serioussam/Mods/XPLUS/libGame.so
+%_libdir/serioussam/Mods/XPLUS/libEntities.so
+%_libdir/serioussamse/Mods/XPLUS/libGameMP.so
+%_libdir/serioussamse/Mods/XPLUS/libEntitiesMP.so
+
+%post
+
+%postun
+
+%changelog
+* Mon Apr 24 2023 tx00100xt initial SPEC file.
+- 
+
 ```
 ```bash 
 nano -w RPM/SPECS/serioussamclassic-alpha.spec
 ```
 ```bash 
-тут будет спек
+%set_verify_elf_method unresolved=relaxed
+Name: serioussamclassic-alpha
+Summary: Serious Sam Classic native Linux modification
+License: GPL2
+Version: 1.5.1
+Release: alt1
+
+Group: Games/Arcade
+Url: https://github.com/tx00100xt/SeriousSamAlphaRemake
+Source: %name-%version.tar.gz
+
+BuildRequires: cmake libstdc++-devel-static rpm-macros-cmake sed
+BuildRequires: zlib-devel libogg-devel libvorbis-devel glibc-devel
+BuildRequires: gcc-c++ python3-dev libSDL2-devel ImageMagick-tools
+Requires: glibc libstdc++ zlib libogg libvorbis libSDL2
+Requires(pre): /usr/bin/serioussam  /usr/bin/serioussamse
+ExclusiveArch: %ix86 %{arm} x86_64 e2k
+
+%description 
+Open source nodifications based on game engine version developed by Croteam for Serious Sam Classic (Windows, Linux, FreeBSD, Raspberry Pi OS)
+Playing Serious Sam: The First and Second Encounter still requires a legitimate copy of
+the game. You can purchase a copy from Steam or your favorite retailer.
+
+Place .gro game files and Levels, Help folders from the Serious Sam installation to:
+$HOME/.local/share/Serious-Engine/serioussam   - for Serious Sam: The First Encounter
+$HOME/.local/share/Serious-Engine/serioussamse - for Serious Sam: The Second Encounter
+
+Place Mods game files to:
+$HOME/.local/share/Serious-Engine/serioussam/Mods   - for Serious Sam: The First Encounter
+$HOME/.local/share/Serious-Engine/serioussamse/Mods - for Serious Sam: The Second Encounter
+
+%prep
+
+%setup
+
+%build
+
+# standart x86_64 build
+%ifarch x86_64
+echo "ALT Linux arch x86_64"
+CMAKE_ARGS="-DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX:PATH=/usr"
+echo "CMAKE_ARGS $CMAKE_ARGS"
+%endif
+
+# standart i586 build
+%ifarch i586
+echo "ALT Linux arch i686"
+CMAKE_ARGS="-DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX:PATH=/usr -DCMAKE_C_FLAGS=-mmmx -DCMAKE_CXX_FLAGS=-mmmx -DUSE_I386_NASM_ASM=TRUE"
+echo "CMAKE_ARGS $CMAKE_ARGS"
+%endif
+
+# for raspberry pi 3b/4
+%ifarch aarch64
+MODEL_PI=$(cat /proc/cpuinfo | grep Model)
+if [[ $MODEL_PI = *"Raspberry Pi 3 Model B"* ]] || [[ $MODEL_PI = *"Raspberry Pi 4"* ]]; then echo $MODEL_PI;
+CMAKE_ARGS="-DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX:PATH=/usr -DUSE_I386_NASM_ASM=FALSE -DRPI4=TRUE"
+echo "CMAKE_ARGS $CMAKE_ARGS"  
+else echo "Unknown model PI"; exit 1; fi
+%endif
+
+# e2k
+%ifarch e2k
+echo "ALT Linux arch x86_64"
+CMAKE_ARGS="-DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX:PATH=/usr"
+echo "CMAKE_ARGS $CMAKE_ARGS"
+%endif
+
+NCPU=`cat /proc/cpuinfo |grep vendor_id |wc -l`
+
+if [[ $NCPU -eq 0 ]]
+then
+  let NCPU='4'
+else
+  let NCPU=$NCPU
+fi
+echo "Cores: $NCPU"
+
+find . -name "CMakeLists.txt" -exec sed -i 's/-march=native/-mtune=generic/g' {} +
+rm -rf ./Sources/%_arch-alt1-linux
+mkdir ./Sources/%_arch-alt1-linux
+cd $_
+cmake .. $CMAKE_ARGS -DTFE=TRUE
+make ecc
+make -j$NCPU
+cd ../../
+
+%install
+
+mkdir -p %buildroot%_libdir/{serioussam,serioussam/Mods,serioussam/Mods/SSA}
+ln -sf ../../libamp11lib.so %buildroot%_libdir/serioussam/Mods/SSA/libamp11lib.so
+install -D -m0755 ./Sources/%_arch-alt1-linux/Debug/libGame.so %buildroot%_libdir/serioussam/Mods/SSA
+install -D -m0755 ./Sources/%_arch-alt1-linux/Debug/libEntities.so %buildroot%_libdir/serioussam/Mods/SSA
+
+%files
+
+%_libdir/serioussam/Mods/SSA/libGame.so
+%_libdir/serioussam/Mods/SSA/libEntities.so
+%_libdir/serioussam/Mods/SSA/libamp11lib.so
+
+%post
+
+%postun
+
+%changelog
+* Mon Apr 24 2023 tx00100xt initial SPEC file.
+- 
 ```
 Создадим rpm пакеты:
 ```bash 
@@ -331,4 +763,9 @@ serioussamse
 ```
 Также можно воспользоваться запуском игры через меню:
 
-![menu](https://i121.fastpic.org/big/2023/0425/45/05f63004172b6fd773a3aaa7bf058545.jpeg)
+![menu1](https://i121.fastpic.org/big/2023/0426/fc/f5954a1223e2a082a0e142cb11ef59fc.jpeg)
+
+Проверяем запуск игры:
+
+![menu2](https://i121.fastpic.org/big/2023/0426/4a/5b25dd053e5486c3dc316040695f144a.jpeg)
+![menu3](https://i121.fastpic.org/big/2023/0426/de/884434e9da135fdeb2cd52f6a418f3de.jpeg)
