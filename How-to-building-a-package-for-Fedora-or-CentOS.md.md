@@ -491,7 +491,6 @@ fi
 echo "Cores: $NCPU"
 
 find . -name "CMakeLists.txt" -exec sed -i 's/-march=native/-mtune=generic/g' {} +
-find . -name "CMakeLists.txt" -exec sed -i 's/# TODO fix these warnings/add_compile_options(-Wno-format-security)/g' {} +
 rm -rf ./SamTFE/Sources/%_arch-fc38-linux
 mkdir ./SamTFE/Sources/%_arch-fc38-linux
 cd $_
