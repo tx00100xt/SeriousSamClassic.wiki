@@ -137,7 +137,8 @@ If you chose the first recommended option, set it to:
 /usr/share/serioussam/SE1_10b.gro - for TFE
 /usr/share/serioussamse/SE1_10b.gro - for TSE
 </pre>
-If you have chosen the second recommended option, then add additional lines to the post install script:
+If you have chosen the second recommended option, then add additional lines to the post install script:  
+* Remark: For Ubuntu use **USER_NAME=$(loginctl user-status|awk 'NR==1{print $1}')** instead of **USER_NAME=$(logname)**
 ```bash 
 USER_NAME=$(logname)
 USER_GROUP=$(id -gn $USER_NAME)
