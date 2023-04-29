@@ -159,7 +159,7 @@ chown -R $USER_NAME:$USER_GROUP $HOME_DIR/.local/share/Serious-Engine
 
 Установим следующие пакеты:
 ```bash 
-sudo apt-get install git rpm-utils rpm-build rpm-build-licenses flex
+sudo apt-get install git rpm-utils rpm-build rpm-build-licenses rpmdevtools flex
 ```
 Создадим пользователя из под которого будем собирать пакеты:
 ```bash 
