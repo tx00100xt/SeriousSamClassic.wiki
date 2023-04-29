@@ -2,7 +2,7 @@
 
 #### Installing dependencies
 ```bash 
-sudo apt-get install build-essential libsdl2-dev cmake libvorbis-dev flex bison git
+sudo apt-get install build-essential libsdl2-dev cmake libvorbis-dev flex bison nasm git
 ```
 #### Getting the source code
 ```bash 
