@@ -140,6 +140,7 @@
 Если вы выбрали второй рекомендуемый вариант, то добавьте в постустановочный скрипт дополнительные строки:
 ```bash 
 USER_NAME=$(logname)
+if test -z "$USER_NAME" ; then USER_NAME=$(loginctl user-status|awk 'NR==1{print $1}')  ; fi
 USER_GROUP=$(id -gn $USER_NAME)
 HOME_DIR=$(cat /etc/passwd | grep $USER_NAME |  sed -r 's!^[^/]+!!' | sed -r 's/:.+//')
 mkdir -p $HOME_DIR/.local/share/Serious-Engine
