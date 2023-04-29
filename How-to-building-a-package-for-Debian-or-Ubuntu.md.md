@@ -157,7 +157,7 @@ Now that we know how the executable files, libraries and game data should be loc
 
 #### Installing dependencies
 ```bash 
-sudo apt-get install build-essential cmake flex bison git wget libsdl2-dev libvorbis-dev zlib1g-dev debhelper lintian gdebi md5deep 
+sudo apt-get install build-essential cmake flex bison nasm git wget libsdl2-dev libvorbis-dev zlib1g-dev debhelper lintian gdebi md5deep 
 ```
 #### Getting the source code
 ```bash 
