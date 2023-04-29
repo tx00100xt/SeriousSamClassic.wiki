@@ -177,7 +177,7 @@ nano -w .rpmmacros
 Создадим каталоги для сборки пакетов:
 ```bash 
 mkdir RPM
-mkdir RPM/{BUILD,RPMS.SRPMS,SPECS,SOURCES}
+mkdir RPM/{BUILD,RPMS,SRPMS,SPECS,SOURCES}
 ```
 Склонируем репозитории:
 ```bash 
