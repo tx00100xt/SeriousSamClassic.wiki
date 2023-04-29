@@ -179,6 +179,10 @@ nano -w .rpmmacros
 mkdir RPM
 mkdir RPM/{BUILD,RPMS,SRPMS,SPECS,SOURCES}
 ```
+или
+```bash 
+rpmdev-setuptree
+```
 Склонируем репозитории:
 ```bash 
 git clone https://github.com/tx00100xt/SeriousSamClassic.git serioussamclassic-1.10.4
