@@ -183,6 +183,10 @@ mkdir RPM/{BUILD,RPMS,SRPMS,SPECS,SOURCES}
 ```bash 
 rpmdev-setuptree
 ```
+Устанавливаем зависимости сборки для пакетов, которые будем собирать:
+```bash
+apt-get install cmake gcc-c++ libSDL2-devel libogg-devel libstdc++-devel-static libvorbis-devel rpm-macros-cmake zlib-devel
+```
 Склонируем репозитории:
 ```bash 
 git clone https://github.com/tx00100xt/SeriousSamClassic.git serioussamclassic-1.10.4
