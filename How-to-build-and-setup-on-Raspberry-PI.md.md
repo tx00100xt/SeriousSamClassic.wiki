@@ -63,7 +63,7 @@ cd ../../../../
 cd SeriousSamClassic/SamTSE/Sources
 mkdir build
 mkdir build-xplus
-cd build-standart
+cd build
 cmake -DCMAKE_BUILD_TYPE=Release -DRPI4=TRUE -DUSE_I386_NASM_ASM=FALSE ..  # -DUSE_I386_NASM_ASM=FALSE need for 32-bit OS
 make ecc
 make -j4
