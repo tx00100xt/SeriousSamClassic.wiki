@@ -141,6 +141,7 @@ If you have chosen the second recommended option, then add additional lines to t
 * Remark: For Ubuntu use **USER_NAME=$(loginctl user-status|awk 'NR==1{print $1}')** instead of **USER_NAME=$(logname)**
 ```bash 
 USER_NAME=$(logname)
+if test -z "$USER_NAME" ; then USER_NAME=$(loginctl user-status|awk 'NR==1{print $1}')  ; fi
 USER_GROUP=$(id -gn $USER_NAME)
 HOME_DIR=$(cat /etc/passwd | grep $USER_NAME |  sed -r 's!^[^/]+!!' | sed -r 's/:.+//')
 mkdir -p $HOME_DIR/.local/share/Serious-Engine
@@ -276,6 +277,7 @@ chmod 775 postinst
 #!/bin/bash
 set -e
 USER_NAME=$(logname)
+if test -z "$USER_NAME" ; then USER_NAME=$(loginctl user-status|awk 'NR==1{print $1}')  ; fi
 USER_GROUP=$(id -gn $USER_NAME)
 HOME_DIR=$(cat /etc/passwd | grep $USER_NAME |  sed -r 's!^[^/]+!!' | sed -r 's/:.+//')
 mkdir -p $HOME_DIR/.local/share/Serious-Engine
@@ -297,6 +299,7 @@ chmod 775 postrm
 #!/bin/bash
 set -e
 USER_NAME=$(logname)
+if test -z "$USER_NAME" ; then USER_NAME=$(loginctl user-status|awk 'NR==1{print $1}')  ; fi
 HOME_DIR=$(cat /etc/passwd | grep $USER_NAME |  sed -r 's!^[^/]+!!' | sed -r 's/:.+//')
 rm -rf $HOME_DIR/.local/share/Serious-Engine/serioussam/SE1_10b.gro
 rm -rf $HOME_DIR/.local/share/Serious-Engine/serioussamse/SE1_10b.gro
