@@ -140,6 +140,7 @@ If you chose the first recommended option, set it to:
 If you have chosen the second recommended option, then add additional lines to the post install script:
 ```bash 
 USER_NAME=$(logname)
+if test -z "$USER_NAME" ; then USER_NAME=$(loginctl user-status|awk 'NR==1{print $1}')  ; fi
 USER_GROUP=$(id -gn $USER_NAME)
 HOME_DIR=$(cat /etc/passwd | grep $USER_NAME |  sed -r 's!^[^/]+!!' | sed -r 's/:.+//')
 mkdir -p $HOME_DIR/.local/share/Serious-Engine
@@ -397,6 +398,7 @@ install -D -m0755 ./SamTSE/SE1_10b.gro %buildroot%_datadir/serioussamse/
 %post
 
 USER_NAME=$(logname)
+if test -z "$USER_NAME" ; then USER_NAME=$(loginctl user-status|awk 'NR==1{print $1}')  ; fi
 USER_GROUP=$(id -gn $USER_NAME)
 HOME_DIR=$(cat /etc/passwd | grep $USER_NAME |  sed -r 's!^[^/]+!!' | sed -r 's/:.+//')
 mkdir -p $HOME_DIR/.local/share/Serious-Engine
@@ -410,6 +412,7 @@ update-desktop-database
 %postun
 
 USER_NAME=$(logname)
+if test -z "$USER_NAME" ; then USER_NAME=$(loginctl user-status|awk 'NR==1{print $1}')  ; fi
 HOME_DIR=$(cat /etc/passwd | grep $USER_NAME |  sed -r 's!^[^/]+!!' | sed -r 's/:.+//')
 rm -rf $HOME_DIR/.local/share/Serious-Engine/serioussam/SE1_10b.gro
 rm -rf $HOME_DIR/.local/share/Serious-Engine/serioussamse/SE1_10b.gro
