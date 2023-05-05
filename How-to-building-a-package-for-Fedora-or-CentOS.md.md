@@ -214,22 +214,22 @@ nano -w rpmbuild/SPECS/serioussamclassic.spec
 ```
 ```bash
 Name: serioussamclassic
-Version: 1.10.4       
+Version: 1.10.4
 Release: 1%{?dist}
 Summary: Serious Sam Classic native Linux version 
 
-License: GPL2        
-URL: https://github.com/tx00100xt/SeriousSamClassic.git  
+License: GPL2
+URL: https://github.com/tx00100xt/SeriousSamClassic
 Source0: %{name}-%{version}.tar.gz
-Source1: serioussam.png               
+Source1: serioussam.png 
 Group: Games
 
-BuildRequires: sed cmake glibc-devel libstdc++-devel
-BuildRequires: zlib-devel libogg-devel libvorbis-devel
-BuildRequires: gcc-c++ python3-devel SDL2-devel ImageMagick
-Requires: glibc SDL2 zlib libogg libvorbis libstdc++ 
+BuildRequires: sed cmake glibc-devel libstdc++-devel nasm
+BuildRequires: zlib-devel libogg-devel libvorbis-devel bison flex
+BuildRequires: gcc-c++ python3-devel SDL2-devel ImageMagick gawk
+Requires: glibc SDL2 zlib libogg libvorbis libstdc++ sed gawk
 Conflicts: serioussamclassic-vk  
-ExclusiveArch:  %ix86 %{arm} x86_64
+ExclusiveArch:  %ix86 %{arm} aarch64 x86_64
 
 %description
 Open source game engine version developed by Croteam for Serious Sam Classic (Windows, Linux, FreeBSD, Raspberry Pi OS)
@@ -253,7 +253,7 @@ echo "CMAKE_ARGS $CMAKE_ARGS"
 %endif
 
 # for previous fedora os
-%ifarch i686
+%ifarch %ix86
 echo "Fedora arch i686"
 CMAKE_ARGS="-DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX:PATH=/usr -DCMAKE_C_FLAGS=-mmmx -DCMAKE_CXX_FLAGS=-mmmx -DUSE_I386_NASM_ASM=TRUE"
 echo "CMAKE_ARGS $CMAKE_ARGS"
@@ -427,20 +427,20 @@ nano -w  rpmbuild/SPECS/serioussamclassic-xplus.spec
 ```
 ```bash
 Name: serioussamclassic-xplus
-Version: 1.10.4       
+Version: 1.10.4
 Release: 1%{?dist}
 Summary: Serious Sam Classic native Linux modification
 
-License: GPL2        
-URL: https://github.com/tx00100xt/SeriousSamClassic.git  
-Source0: %{name}-%{version}.tar.gz              
+License: GPL2
+URL: https://github.com/tx00100xt/SeriousSamClassic
+Source0: %{name}-%{version}.tar.gz
 Group: Games
 
 BuildRequires: sed cmake glibc-devel libstdc++-devel
 BuildRequires: zlib-devel libogg-devel libvorbis-devel
-BuildRequires: gcc-c++ python3-devel SDL2-devel
-Requires: glibc SDL2 zlib libogg libvorbis libstdc++ (serioussamclassic or serioussamclassic-vk)    
-ExclusiveArch:  %ix86 %{arm} x86_64
+BuildRequires: gcc-c++ python3-devel SDL2-devel bison flex gawk
+Requires: glibc SDL2 zlib libogg libvorbis libstdc++ sed gawk (serioussamclassic or serioussamclassic-vk)
+ExclusiveArch:  %ix86 %{arm} aarch64 x86_64
 
 %description
  Open source nodifications based on game engine version developed by Croteam for Serious Sam Classic (Windows, Linux, FreeBSD, Raspberry Pi OS)
@@ -468,7 +468,7 @@ echo "CMAKE_ARGS $CMAKE_ARGS"
 %endif
 
 # for previous fedora os
-%ifarch i686
+%ifarch %ix86
 echo "Fedora arch i686"
 CMAKE_ARGS="-DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX:PATH=/usr -DCMAKE_C_FLAGS=-mmmx -DCMAKE_CXX_FLAGS=-mmmx -DUSE_I386_NASM_ASM=TRUE"
 echo "CMAKE_ARGS $CMAKE_ARGS"
@@ -543,20 +543,20 @@ nano -w  rpmbuild/SPECS/serioussamclassic-alpha.spec
 ```
 ```bash
 Name: serioussamclassic-alpha
-Version: 1.5.1       
+Version: 1.5.1
 Release: 1%{?dist}
 Summary: Serious Sam Classic native Linux modification
 
-License: GPL2        
-URL: https://github.com/tx00100xt/SeriousSamAlphaRemake.git  
-Source0: %{name}-%{version}.tar.gz              
+License: GPL2
+URL: https://github.com/tx00100xt/SeriousSamAlphaRemake
+Source0: %{name}-%{version}.tar.gz
 Group: Games
 
 BuildRequires: sed cmake glibc-devel libstdc++-devel
 BuildRequires: zlib-devel libogg-devel libvorbis-devel
-BuildRequires: gcc-c++ python3-devel SDL2-devel
-Requires: glibc SDL2 zlib libogg libvorbis libstdc++ (serioussamclassic or serioussamclassic-vk)   
-ExclusiveArch:  %ix86 %{arm} x86_64
+BuildRequires: gcc-c++ python3-devel SDL2-devel bison flex gawk
+Requires: glibc SDL2 zlib libogg libvorbis libstdc++ sed gawk (serioussamclassic or serioussamclassic-vk)   
+ExclusiveArch:  %ix86 %{arm} aarch64 x86_64
 
 %description
  Open source nodifications based on game engine version developed by Croteam for Serious Sam Classic (Windows, Linux, FreeBSD, Raspberry Pi OS)
@@ -584,7 +584,7 @@ echo "CMAKE_ARGS $CMAKE_ARGS"
 %endif
 
 # for previous fedora os
-%ifarch i686
+%ifarch %ix86
 echo "Fedora arch i686"
 CMAKE_ARGS="-DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX:PATH=/usr -DCMAKE_C_FLAGS=-mmmx -DCMAKE_CXX_FLAGS=-mmmx -DUSE_I386_NASM_ASM=TRUE"
 echo "CMAKE_ARGS $CMAKE_ARGS"
