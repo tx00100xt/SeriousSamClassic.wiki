@@ -23,7 +23,7 @@ rm SeriousSamClassic/SamTFE/Mods/SSA/Bin/libGame.so
 ```
 #### Getting XPLUS Data
 ```bash 
-wget https://archive.org/download/sam-tfe-xplus./SamTFE-XPLUS.tar.xz
+wget https://archive.org/download/sam-tfe-xplus/SamTFE-XPLUS.tar.xz
 tar -xJvpf SamTFE-XPLUS.tar.xz -C SeriousSamClassic/SamTFE
 
 wget https://archive.org/download/sam-tse-xplus/SamTSE-XPLUS.tar.xz
