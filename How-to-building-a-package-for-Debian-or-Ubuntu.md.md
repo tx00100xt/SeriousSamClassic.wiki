@@ -543,6 +543,7 @@ You can use gdebi-gtk to install the package.
 #### Getting Aplha Remake Data
 ```bash 
 wget https://archive.org/download/serious-sam-alpha-remake-mod-data/SeriousSamAlphaRemake_v1.5.7z
+7z x -o~/.local/share/Serious-Engine/serioussam SeriousSamAlphaRemake_v1.5.7z
 ```
 or
 ```bash 
