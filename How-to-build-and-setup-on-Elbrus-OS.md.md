@@ -15,6 +15,11 @@ SeriousSamAlphaRemake/Sources/CMakeLists.txt можно заменить march=n
 Получим данные для модификации Serious Sam Alpha Remake:
 
 ```bash 
+wget https://archive.org/download/serious-sam-alpha-remake-mod-data/SeriousSamAlphaRemake_v1.5.7z
+7z x -oSamTFE SeriousSamAlphaRemake_v1.5.7z
+```
+или
+```bash
 for var in a b c d; do wget https://github.com/tx00100xt/serioussam-mods/raw/main/SamTFE-SSA/SeriousSamAlphaRemake_v1.5.tar.xz.parta$var; done; cat SeriousSamAlphaRemake_v1.5.tar.xz.part* > SeriousSamAlphaRemake_v1.5.tar.xz
 tar -xJvpf SeriousSamAlphaRemake_v1.5.tar.xz -C SamTFE
 rm SamTFE/Mods/SSA/Bin/libEntities.so
@@ -24,6 +29,14 @@ rm SamTFE/Mods/SSA/Bin/libGame.so
 
 Получим данные для модификации XPLUS:
 
+```bash 
+wget https://archive.org/download/sam-tfe-xplus/SamTFE-XPLUS.tar.xz
+tar -xJvpf SamTFE-XPLUS.tar.xz -C SamTFE
+
+wget https://archive.org/download/sam-tse-xplus/SamTSE-XPLUS.tar.xz
+tar -xJvpf SamTSE-XPLUS.tar.xz -C SamTSE
+```
+или
 ```bash
 for var in a b c; do wget https://github.com/tx00100xt/serioussam-mods/raw/main/SamTFE-XPLUS/SamTFE-XPLUS.tar.xz.parta$var; done; cat SamTFE-XPLUS.tar.xz.part* > SamTFE-XPLUS.tar.xz
 tar -xJvpf SamTFE-XPLUS.tar.xz -C SamTFE
