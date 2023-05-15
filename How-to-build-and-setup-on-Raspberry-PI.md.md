@@ -14,12 +14,25 @@ git clone https://github.com/tx00100xt/SeriousSamAlphaRemake.git
 ```
 #### Getting Aplha Remake Data
 ```bash 
+wget https://archive.org/download/serious-sam-alpha-remake-mod-data/SeriousSamAlphaRemake_v1.5.7z
+7z x -oSeriousSamClassic/SamTFE SeriousSamAlphaRemake_v1.5.7z
+```
+or
+```bash 
 for var in a b c d; do wget https://github.com/tx00100xt/serioussam-mods/raw/main/SamTFE-SSA/SeriousSamAlphaRemake_v1.5.tar.xz.parta$var; done; cat SeriousSamAlphaRemake_v1.5.tar.xz.part* > SeriousSamAlphaRemake_v1.5.tar.xz
 tar -xJvpf SeriousSamAlphaRemake_v1.5.tar.xz -C SeriousSamClassic/SamTFE
 rm SeriousSamClassic/SamTFE/Mods/SSA/Bin/libEntities.so
 rm SeriousSamClassic/SamTFE/Mods/SSA/Bin/libGame.so
 ```
 #### Getting XPLUS Data
+```bash 
+wget https://archive.org/download/sam-tfe-xplus/SamTFE-XPLUS.tar.xz
+tar -xJvpf SamTFE-XPLUS.tar.xz -C SeriousSamClassic/SamTFE
+
+wget https://archive.org/download/sam-tse-xplus/SamTSE-XPLUS.tar.xz
+tar -xJvpf SamTSE-XPLUS.tar.xz -C SeriousSamClassic/SamTSE
+```
+or
 ```bash 
 for var in a b c; do wget https://github.com/tx00100xt/serioussam-mods/raw/main/SamTFE-XPLUS/SamTFE-XPLUS.tar.xz.parta$var; done; cat SamTFE-XPLUS.tar.xz.part* > SamTFE-XPLUS.tar.xz
 tar -xJvpf SamTFE-XPLUS.tar.xz -C SeriousSamClassic/SamTFE
