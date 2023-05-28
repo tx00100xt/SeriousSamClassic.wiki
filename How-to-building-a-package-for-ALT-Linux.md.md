@@ -45,13 +45,13 @@
 
 Расположение библиотек модификаций тоже по такому же принципу.
 <pre>
-/usr/lib/"внутреннее название игры"/"имя мода"/
-/usr/lib64/"внутреннее имя игры"/"имя мода"/
-/usr/lib/i386-linux-gnu/"внутреннее имя игры"/"имя мода"/
-/usr/lib/x86_64-linux-gnu/"внутреннее имя игры"/"имя мода"/
-/usr/lib/arm-linux-gnueabihf/"внутреннее имя игры"/"Имя мода"/
-/usr/lib/aarch64-linux-gnu/"внутреннее имя игры"/"имя мода"/
-/usr/lib/riscv64-linux-gnu/"внутреннее имя игры"/"имя мода"/
+/usr/lib/"внутреннее название игры"/Mods/"имя мода"/
+/usr/lib64/"внутреннее имя игры"/Mods/"имя мода"/
+/usr/lib/i386-linux-gnu/"внутреннее имя игры"/Mods/"имя мода"/
+/usr/lib/x86_64-linux-gnu/"внутреннее имя игры"/Mods/"имя мода"/
+/usr/lib/arm-linux-gnueabihf/"внутреннее имя игры"/Mods/"Имя мода"/
+/usr/lib/aarch64-linux-gnu/"внутреннее имя игры"/Mods/"имя мода"/
+/usr/lib/riscv64-linux-gnu/"внутреннее имя игры"/Mods/"имя мода"/
 </pre>
 
 Игровым библиотекам назначается суффикс, определенный в файле ModEXT.txt.
@@ -95,16 +95,16 @@
 
 Для мода XPLUS:
 <pre>
-/usr/lib64/serioussam/XPLUS/libGame.so
-/usr/lib64/serioussam/XPLUS/libEntities.so
-/usr/lib64/serioussamse/XPLUS/libGameMP.so
-/usr/lib64/serioussamse/XPLUS/libEntitiesMP.so
+/usr/lib64/serioussam/Mods/XPLUS/libGame.so
+/usr/lib64/serioussam/Mods/XPLUS/libEntities.so
+/usr/lib64/serioussamse/Mods/XPLUS/libGameMP.so
+/usr/lib64/serioussamse/Mods/XPLUS/libEntitiesMP.so
 </pre>
 
 Для мода Serious Sam Alpha Remake (SSA):
 <pre>
-/usr/lib64/serioussam/SSA/libGame.so
-/usr/lib64/serioussam/SSA/libEntities.so
+/usr/lib64/serioussam/Mods/SSA/libGame.so
+/usr/lib64/serioussam/Mods/SSA/libEntities.so
 </pre>
 
 #### Расположение игровых данных, пользовательских данных и модификаций данных
