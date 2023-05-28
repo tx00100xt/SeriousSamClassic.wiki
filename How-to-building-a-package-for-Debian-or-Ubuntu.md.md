@@ -45,13 +45,13 @@ The game libraries will be searched in the following [directories:](https://gith
 
 The location of the libraries of modifications is also on the same principle.
 <pre>
-/usr/lib/"internal game name"/"Mod name"/
-/usr/lib64/"internal game name"/"Mod name"/
-/usr/lib/i386-linux-gnu/"internal game name"/"Mod name"/
-/usr/lib/x86_64-linux-gnu/"internal game name"/"Mod name"/
-/usr/lib/arm-linux-gnueabihf/"internal game name"/"Mod name"/
-/usr/lib/aarch64-linux-gnu/"internal game name"/"Mod name"/
-/usr/lib/riscv64-linux-gnu/"internal game name"/"Mod name"/
+/usr/lib/"internal game name"/Mods/"Mod name"/
+/usr/lib64/"internal game name"/Mods/"Mod name"/
+/usr/lib/i386-linux-gnu/"internal game name"/Mods/"Mod name"/
+/usr/lib/x86_64-linux-gnu/"internal game name"/Mods/"Mod name"/
+/usr/lib/arm-linux-gnueabihf/"internal game name"/Mods/"Mod name"/
+/usr/lib/aarch64-linux-gnu/"internal game name"/Mods/"Mod name"/
+/usr/lib/riscv64-linux-gnu/"internal game name"/Mods/"Mod name"/
 </pre>
 
 Game libraries are assigned a suffix defined in file ModEXT.txt
@@ -95,16 +95,16 @@ In accordance with the naming convention, we get the following location of the e
 
 For mod XPLUS:
 <pre>
-/usr/lib/x86_64-linux-gnu/serioussam/XPLUS/libGame.so
-/usr/lib/x86_64-linux-gnu/serioussam/XPLUS/libEntities.so
-/usr/lib/x86_64-linux-gnu/serioussamse/XPLUS/libGameMP.so
-/usr/lib/x86_64-linux-gnu/serioussamse/XPLUS/libEntitiesMP.so
+/usr/lib/x86_64-linux-gnu/serioussam/Mods/XPLUS/libGame.so
+/usr/lib/x86_64-linux-gnu/serioussam/Mods/XPLUS/libEntities.so
+/usr/lib/x86_64-linux-gnu/serioussamse/Mods/XPLUS/libGameMP.so
+/usr/lib/x86_64-linux-gnu/serioussamse/Mods/XPLUS/libEntitiesMP.so
 </pre>
 
 For mod Serious Sam Alpha Remake (SSA):
 <pre>
-/usr/lib/x86_64-linux-gnu/serioussam/SSA/libGame.so
-/usr/lib/x86_64-linux-gnu/serioussam/SSA/libEntities.so
+/usr/lib/x86_64-linux-gnu/serioussam/Mods/SSA/libGame.so
+/usr/lib/x86_64-linux-gnu/serioussam/Mods/SSA/libEntities.so
 </pre>
 
 #### Location of game data, user data, and data modifications
