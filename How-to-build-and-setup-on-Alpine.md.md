@@ -110,13 +110,13 @@ cd SeriousSamClassic/SamTSE/Sources
 mkdir build
 mkdir build-xplus
 cd build
-cmake -DCMAKE_BUILD_TYPE=Release -DXPLUS=TRUE -DCMAKE_C_FLAGS=-mmmx -DCMAKE_CXX_FLAGS=-mmmx -DUSE_I386_NASM_ASM=TRUE ..
+cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_FLAGS=-mmmx -DCMAKE_CXX_FLAGS=-mmmx -DUSE_I386_NASM_ASM=TRUE ..
 make ecc
 make -j8
 make install
 cd ..
 cd build-xplus
-cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_FLAGS=-mmmx -DCMAKE_CXX_FLAGS=-mmmx -DUSE_I386_NASM_ASM=TRUE ..
+cmake -DCMAKE_BUILD_TYPE=Release -DXPLUS=TRUE -DCMAKE_C_FLAGS=-mmmx -DCMAKE_CXX_FLAGS=-mmmx -DUSE_I386_NASM_ASM=TRUE ..
 make ecc
 make -j8
 make install
