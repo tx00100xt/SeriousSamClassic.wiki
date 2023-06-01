@@ -88,7 +88,6 @@ make -j8
 make install
 ```
 
-```
 #### Build for SeriousSamAlphaRemake:
 ```bash 
 cd SeriousSamAlphaRemake/Sources
