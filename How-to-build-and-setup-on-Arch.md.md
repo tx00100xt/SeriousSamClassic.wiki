@@ -16,7 +16,7 @@ wget https://aur.archlinux.org/cgit/aur.git/snapshot/serioussam.tar.gz
 tar -xzvpf serioussam.tar.gz
 cd serioussam
 makepkg
-sudo pacman -U serioussam-1.10.4-7-x86_64.pkg.tar.zst
+sudo pacman -U serioussam-1.10.4-8-x86_64.pkg.tar.zst
 ```
 #### Download serioussam-alpha snapshot
 ```bash 
