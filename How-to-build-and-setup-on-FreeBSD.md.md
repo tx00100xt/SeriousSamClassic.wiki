@@ -69,14 +69,7 @@ make ecc
 make -j8
 make install
 ```
-Place the resulting binaries and libraries from build and build/Debug into the SamTFE/Bin folder
-```bash 
-cd ..
-cd build
-cp -vfr Debug/*.so ../../Bin
-cp -vfr {SeriousSam,DedicatedServer,MakeFONT} ../../Bin
-```
-`
+
 #### Building SamTSE and SamTSE XPLUS:
 ```bash 
 cd SeriousSamClassic/SamTSE/Sources
