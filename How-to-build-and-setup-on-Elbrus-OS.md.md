@@ -22,10 +22,7 @@ wget https://archive.org/download/serious-sam-alpha-remake-mod-data/SeriousSamAl
 ```bash
 for var in a b c d; do wget https://github.com/tx00100xt/serioussam-mods/raw/main/SamTFE-SSA/SeriousSamAlphaRemake_v1.5.tar.xz.parta$var; done; cat SeriousSamAlphaRemake_v1.5.tar.xz.part* > SeriousSamAlphaRemake_v1.5.tar.xz
 tar -xJvpf SeriousSamAlphaRemake_v1.5.tar.xz -C SamTFE
-rm SamTFE/Mods/SSA/Bin/libEntities.so
-rm SamTFE/Mods/SSA/Bin/libGame.so
 ``` 
-(в архиве библиотеки для amd64, когда создавал архив с контентом - забыл их удалить. В архиве для XPLUS библиотек нет)
 
 Получим данные для модификации XPLUS:
 
