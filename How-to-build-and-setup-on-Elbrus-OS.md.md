@@ -53,16 +53,14 @@ cd build
 cmake -DCMAKE_BUILD_TYPE=Release -DTFE=TRUE ..
 make ecc
 make -j8
+make install
 cd ..
-cp -vfr Entities/PlayerWeaponsHD.es Entities/PlayerWeapons.es
 cd build-xplus
-cmake -DCMAKE_BUILD_TYPE=Release -DTFE=TRUE ..
+cmake -DCMAKE_BUILD_TYPE=Release -DTFE=TRUE -DXPLUS=TRUE ..
 make ecc
 make -j8
+make install
 ```
-
-Получившиеся бинарники и библиотеки из build и build/Debug поместить в папку SamTFE/Bin  
-Получившиеся библиотеки libEntities.so и libGame.so из build-xplus/Debug поместить в папку SamTFE/Mods/XPLUS/Bin.
 
 #### Далее соберём исполняемые файлы и библиотеки для игры Serious Sam The Second Encounter вместе с модификацией XPLUS:
 
@@ -74,16 +72,14 @@ cd build
 cmake -DCMAKE_BUILD_TYPE=Release ..
 make ecc
 make -j8
+make install
 cd ..
-cp -vfr EntitiesMP/PlayerWeaponsHD.es EntitiesMP/PlayerWeapons.es
 cd build-xplus
-cmake -DCMAKE_BUILD_TYPE=Release ..
+cmake -DCMAKE_BUILD_TYPE=Release -DXPLUS=TRUE ..
 make ecc
 make -j8
+make install
 ```
-
-Получившиеся бинарники и библиотеки из build и build/Debug поместить в папку SamTSE/Bin  
-Получившиеся библиотеки libEntitiesMP.so и libGameMP.so из build-xplus/Debug поместить в папку SamTSE/Mods/XPLUS/Bin
 
 #### Далее соберём  и библиотеки для модификации Serious Sam Alpha Remake:
 
