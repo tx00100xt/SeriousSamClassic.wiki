@@ -47,28 +47,15 @@ cd build
 cmake -DCMAKE_BUILD_TYPE=Release -DRPI4=TRUE -DTFE=TRUE -DUSE_I386_NASM_ASM=FALSE .. # -DUSE_I386_NASM_ASM=FALSE need for 32-bit OS
 make ecc
 make -j4
+make install
 cd ..
-cp -vfr Entities/PlayerWeaponsHD.es Entities/PlayerWeapons.es
 cd build-xplus
-cmake -DCMAKE_BUILD_TYPE=Release -DRPI4=TRUE -DTFE=TRUE -DUSE_I386_NASM_ASM=FALSE ..  # -DUSE_I386_NASM_ASM=FALSE need for 32-bit OS
+cmake -DCMAKE_BUILD_TYPE=Release -DXPLUS=TRUE -DRPI4=TRUE -DTFE=TRUE -DUSE_I386_NASM_ASM=FALSE ..  # -DUSE_I386_NASM_ASM=FALSE need for 32-bit OS
 make ecc
 make -j4
+make install
 ```
-Place the resulting binaries and libraries from build and build/Debug into the SamTFE/Bin folder
-```bash 
-cd ..
-cd build
-cp -vfr Debug/*.so ../../Bin
-cp -vfr {SeriousSam,DedicatedServer,MakeFONT} ../../Bin
-```
-Place the resulting libraries libEntities.so and libGame.so from build-xplus/Debug into the SamTFE/Mods/XPLUS/Bin folder
-```bash 
-cd ..
-cd build-xplus
-cp -vfr Debug/libEntities.so ../../Mods/XPLUS/Bin
-cp -vfr Debug/libGame.so ../../Mods/XPLUS/Bin
-cd ../../../../
-```
+
 #### Building SamTSE and SamTSE XPLUS:
 ```bash 
 cd SeriousSamClassic/SamTSE/Sources
@@ -78,28 +65,15 @@ cd build
 cmake -DCMAKE_BUILD_TYPE=Release -DRPI4=TRUE -DUSE_I386_NASM_ASM=FALSE ..  # -DUSE_I386_NASM_ASM=FALSE need for 32-bit OS
 make ecc
 make -j4
+make install
 cd ..
-cp -vfr EntitiesMP/PlayerWeaponsHD.es EntitiesMP/PlayerWeapons.es
 cd build-xplus
-cmake -DCMAKE_BUILD_TYPE=Release -DRPI4=TRUE -DUSE_I386_NASM_ASM=FALSE ..  # -DUSE_I386_NASM_ASM=FALSE need for 32-bit OS
+cmake -DCMAKE_BUILD_TYPE=Release -DXPLUS=TRUE -DRPI4=TRUE -DUSE_I386_NASM_ASM=FALSE ..  # -DUSE_I386_NASM_ASM=FALSE need for 32-bit OS
 make ecc
 make -j4
+make install
 ```
-Place the resulting binaries and libraries from build and build/Debug into the SamTFE/Bin folder
-```bash 
-cd ..
-cd build
-cp -vfr Debug/*.so ../../Bin
-cp -vfr {SeriousSam,DedicatedServer,MakeFONT} ../../Bin
-```
-Place the resulting libraries libEntitiesMP.so and libGameMP.so from build-xplus/Debug into the SamTFE/Mods/XPLUS/Bin folder
-```bash 
-cd ..
-cd build-xplus
-cp -vfr Debug/libEntitiesMP.so ../../Mods/XPLUS/Bin
-cp -vfr Debug/libGameMP.so ../../Mods/XPLUS/Bin
-cd ../../../../
-```
+
 #### Build for SeriousSamAlphaRemake:
 ```bash 
 cd SeriousSamAlphaRemake/Sources
