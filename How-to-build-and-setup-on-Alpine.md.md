@@ -59,28 +59,15 @@ cd build
 cmake -DCMAKE_BUILD_TYPE=Release -DTFE=TRUE ..
 make ecc
 make -j8
+make install
 cd ..
-cp -vfr Entities/PlayerWeaponsHD.es Entities/PlayerWeapons.es
 cd build-xplus
-cmake -DCMAKE_BUILD_TYPE=Release -DTFE=TRUE ..
+cmake -DCMAKE_BUILD_TYPE=Release -DTFE=TRUE -DXPLUS=TRUE ..
 make ecc
 make -j8
+make install
 ```
-Place the resulting binaries and libraries from build and build/Debug into the SamTFE/Bin folder
-```bash 
-cd ..
-cd build
-cp -vfr Debug/*.so ../../Bin
-cp -vfr {SeriousSam,DedicatedServer,MakeFONT} ../../Bin
-```
-Place the resulting libraries libEntities.so and libGame.so from build-xplus/Debug into the SamTFE/Mods/XPLUS/Bin folder
-```bash 
-cd ..
-cd build-xplus
-cp -vfr Debug/libEntities.so ../../Mods/SSA/Bin
-cp -vfr Debug/libGame.so ../../Mods/SSA/Bin
-cd ../../../../
-```
+
 #### Building SamTFE and SamTFE XPLUS on 32-bit OS:
 ```bash 
 cd SeriousSamClassic/SamTFE/Sources
@@ -90,28 +77,15 @@ cd build
 cmake -DCMAKE_BUILD_TYPE=Release -DTFE=TRUE -DCMAKE_C_FLAGS=-mmmx -DCMAKE_CXX_FLAGS=-mmmx -DUSE_I386_NASM_ASM=TRUE ..
 make ecc
 make -j8
+make install
 cd ..
-cp -vfr Entities/PlayerWeaponsHD.es Entities/PlayerWeapons.es
 cd build-xplus
-cmake -DCMAKE_BUILD_TYPE=Release -DTFE=TRUE -DCMAKE_C_FLAGS=-mmmx -DCMAKE_CXX_FLAGS=-mmmx -DUSE_I386_NASM_ASM=TRUE ..
+cmake -DCMAKE_BUILD_TYPE=Release -DTFE=TRUE -DXPLUS=TRUE -DCMAKE_C_FLAGS=-mmmx -DCMAKE_CXX_FLAGS=-mmmx -DUSE_I386_NASM_ASM=TRUE ..
 make ecc
 make -j8
+make install
 ```
-Place the resulting binaries and libraries from build and build/Debug into the SamTFE/Bin folder
-```bash 
-cd ..
-cd build
-cp -vfr Debug/*.so ../../Bin
-cp -vfr {SeriousSam,DedicatedServer,MakeFONT} ../../Bin
-```
-Place the resulting libraries libEntities.so and libGame.so from build-xplus/Debug into the SamTFE/Mods/XPLUS/Bin folder
-```bash 
-cd ..
-cd build-xplus
-cp -vfr Debug/libEntities.so ../../Mods/SSA/Bin
-cp -vfr Debug/libGame.so ../../Mods/SSA/Bin
-cd ../../../../
-```
+
 #### Building SamTSE and SamTSE XPLUS on 64-bit OS:
 ```bash 
 cd SeriousSamClassic/SamTSE/Sources
@@ -121,59 +95,33 @@ cd build
 cmake -DCMAKE_BUILD_TYPE=Release ..
 make ecc
 make -j8
+make install
 cd ..
-cp -vfr EntitiesMP/PlayerWeaponsHD.es EntitiesMP/PlayerWeapons.es
 cd build-xplus
-cmake -DCMAKE_BUILD_TYPE=Release ..
+cmake -DCMAKE_BUILD_TYPE=Release -DXPLUS=TRUE ..
 make ecc
 make -j8
+make install
 ```
-Place the resulting binaries and libraries from build and build/Debug into the SamTFE/Bin folder
-```bash 
-cd ..
-cd build
-cp -vfr Debug/*.so ../../Bin
-cp -vfr {SeriousSam,DedicatedServer,MakeFONT} ../../Bin
-```
-Place the resulting libraries libEntitiesMP.so and libGameMP.so from build-xplus/Debug into the SamTFE/Mods/XPLUS/Bin folder
-```bash 
-cd ..
-cd build-xplus
-cp -vfr Debug/libEntitiesMP.so ../../Mods/SSA/Bin
-cp -vfr Debug/libGameMP.so ../../Mods/SSA/Bin
-cd ../../../../
-```
+
 #### Building SamTSE and SamTSE XPLUS on 32-bit OS:
 ```bash 
 cd SeriousSamClassic/SamTSE/Sources
 mkdir build
 mkdir build-xplus
 cd build
-cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_FLAGS=-mmmx -DCMAKE_CXX_FLAGS=-mmmx -DUSE_I386_NASM_ASM=TRUE ..
+cmake -DCMAKE_BUILD_TYPE=Release -DXPLUS=TRUE -DCMAKE_C_FLAGS=-mmmx -DCMAKE_CXX_FLAGS=-mmmx -DUSE_I386_NASM_ASM=TRUE ..
 make ecc
 make -j8
+make install
 cd ..
-cp -vfr EntitiesMP/PlayerWeaponsHD.es EntitiesMP/PlayerWeapons.es
 cd build-xplus
 cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_FLAGS=-mmmx -DCMAKE_CXX_FLAGS=-mmmx -DUSE_I386_NASM_ASM=TRUE ..
 make ecc
 make -j8
+make install
 ```
-Place the resulting binaries and libraries from build and build/Debug into the SamTFE/Bin folder
-```bash 
-cd ..
-cd build
-cp -vfr Debug/*.so ../../Bin
-cp -vfr {SeriousSam,DedicatedServer,MakeFONT} ../../Bin
-```
-Place the resulting libraries libEntitiesMP.so and libGameMP.so from build-xplus/Debug into the SamTFE/Mods/XPLUS/Bin folder
-```bash 
-cd ..
-cd build-xplus
-cp -vfr Debug/libEntitiesMP.so ../../Mods/SSA/Bin
-cp -vfr Debug/libGameMP.so ../../Mods/SSA/Bin
-cd ../../../../
-```
+
 #### Build for SeriousSamAlphaRemake:
 ```bash 
 cd SeriousSamAlphaRemake/Sources
