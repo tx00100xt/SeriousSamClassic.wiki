@@ -36,7 +36,7 @@ Clone the repository
 git clone https://github.com/tx00100xt/SeriousSamClassic.git serioussamclassic
 ```
 
-Write your DEBFULLNAME and DEBEMAIL in the files:
+Write your **DEBFULLNAME** and **DEBEMAIL** in the files:
 
 ```
 cd serioussamclassic
