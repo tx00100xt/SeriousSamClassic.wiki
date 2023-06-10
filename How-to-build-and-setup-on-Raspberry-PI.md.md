@@ -38,41 +38,23 @@ tar -xJvpf SamTFE-XPLUS.tar.xz -C SeriousSamClassic/SamTFE
 for var in a b c; do wget https://github.com/tx00100xt/serioussam-mods/raw/main/SamTSE-XPLUS/SamTSE-XPLUS.tar.xz.parta$var; done; cat SamTSE-XPLUS.tar.xz.part* > SamTSE-XPLUS.tar.xz
 tar -xJvpf SamTSE-XPLUS.tar.xz -C SeriousSamClassic/SamTSE
 ```
-#### Building SamTFE and SamTFE XPLUS:
+#### Building SamTFE, SamTSE and XPLUS:
 ```bash 
-cd SeriousSamClassic/SamTFE/Sources
+cd SeriousSamClassic
 mkdir build
 mkdir build-xplus
 cd build
-cmake -DCMAKE_BUILD_TYPE=Release -DRPI4=TRUE -DTFE=TRUE -DUSE_I386_NASM_ASM=FALSE .. # -DUSE_I386_NASM_ASM=FALSE need for 32-bit OS
-make ecc
+cmake -DUSE_I386_NASM_ASM=FALSE .. # -DUSE_I386_NASM_ASM=FALSE need for 32-bit OS
 make -j4
 make install
 cd ..
 cd build-xplus
-cmake -DCMAKE_BUILD_TYPE=Release -DXPLUS=TRUE -DRPI4=TRUE -DTFE=TRUE -DUSE_I386_NASM_ASM=FALSE ..  # -DUSE_I386_NASM_ASM=FALSE need for 32-bit OS
+cmake -DXPLUS=TRUE -DUSE_I386_NASM_ASM=FALSE ..  # -DUSE_I386_NASM_ASM=FALSE need for 32-bit OS
 make ecc
 make -j4
 make install
 ```
-
-#### Building SamTSE and SamTSE XPLUS:
-```bash 
-cd SeriousSamClassic/SamTSE/Sources
-mkdir build
-mkdir build-xplus
-cd build
-cmake -DCMAKE_BUILD_TYPE=Release -DRPI4=TRUE -DUSE_I386_NASM_ASM=FALSE ..  # -DUSE_I386_NASM_ASM=FALSE need for 32-bit OS
-make ecc
-make -j4
-make install
-cd ..
-cd build-xplus
-cmake -DCMAKE_BUILD_TYPE=Release -DXPLUS=TRUE -DRPI4=TRUE -DUSE_I386_NASM_ASM=FALSE ..  # -DUSE_I386_NASM_ASM=FALSE need for 32-bit OS
-make ecc
-make -j4
-make install
-```
+Note: for Raspberry Pi4 just add -DRPI4=TRUE for cmake command(-mcpu=cortex-a72 optimization will be added).
 
 #### Build for SeriousSamAlphaRemake:
 ```bash 
@@ -96,12 +78,14 @@ To start the game, you'll need the original resurces of a licensed copy of Serio
 #### Steam version. 
 
 If you have a digital copy of the game on Steam then the resources can be found in 
-~/.local/share/Steam/SteamApps/common/Serious Sam Classic The Second Encounter/ (the default Steam game installation directory on Linux).
+~/.local/share/Steam/steamapps/common/Serious Sam Classic The Second Encounter/ (the default Steam game installation directory on Linux).
 
 ```bash 
 cd SeriousSamClassic
-cp -vfr "~/.local/share/Steam/SteamApps/common/Serious Sam Classic The First Encounter/"{*.gro,Levels,Help} SamTFE
-cp -vfr "~/.local/share/Steam/SteamApps/common/Serious Sam Classic The Second Encounter/"{*.gro,Levels,Help} SamTSE
+rsync --progress -rh "$HOME/.local/share/Steam/steamapps/common/Serious Sam Classic The First Encounter/" SamTFE
+rsync --progress -rh "$HOME/.local/share/Steam/steamapps/common/Serious Sam Classic The Second Encounter/" SamTSE
+rm -fr "SamTFE/Bin/"{*.exe,*.dll,*.EXE,*.DLL}
+rm -fr "SamTSE/Bin/"{*.exe,*.dll,*.EXE,*.DLL}
 ```
 
 #### GOG version.
