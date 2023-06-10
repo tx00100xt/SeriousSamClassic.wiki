@@ -599,5 +599,4 @@ serioussamse
 You can also use the launch of the game through the menu.
 After installing the packages and copying all the data, you can check what we got.
 
-![alpha1](https://i121.fastpic.org/big/2023/0422/fe/c2f7001fb0a2435d9e207c3e3f5613fe.jpeg)
 ![alpha2](https://i121.fastpic.org/big/2023/0422/89/52187fef5b1e91b0757a71b70ba0a089.jpeg)
