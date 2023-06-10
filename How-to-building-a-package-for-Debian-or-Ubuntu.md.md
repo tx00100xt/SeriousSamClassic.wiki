@@ -546,7 +546,7 @@ To start the game, you'll need the original resurces of a licensed copy of Serio
 If you have a digital copy of the game on Steam then the resources can be found in 
 ~/.local/share/Steam/steamapps/common/Serious Sam Classic The Second Encounter/ (the default Steam game installation directory on Linux).
 
-``````bash 
+```bash 
 cd SeriousSamClassic
 rsync --progress -rh "$HOME/.local/share/Steam/steamapps/common/Serious Sam Classic The First Encounter/" "$HOME/.local/share/Serious-Engine/serioussam"
 rsync --progress -rh "$HOME/.local/share/Steam/steamapps/common/Serious Sam Classic The Second Encounter/" "$HOME/.local/share/Serious-Engine/serioussamse"
