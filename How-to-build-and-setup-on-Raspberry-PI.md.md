@@ -54,7 +54,7 @@ make ecc
 make -j4
 make install
 ```
-Note: for Raspberry Pi4 just add -DRPI4=TRUE for cmake command(-mcpu=cortex-a72 optimization will be added).
+Note: for Raspberry Pi4 just add **-DRPI4=TRUE** for cmake command(-mcpu=cortex-a72 optimization will be added).
 
 #### Build for SeriousSamAlphaRemake:
 ```bash 
