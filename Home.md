@@ -22,6 +22,7 @@ The wiki details how to build and run the game with Alpha Remake and XPLUS modif
 #### Building a package
 
 * [Building a package for Debian/Ubuntu](https://github.com/tx00100xt/SeriousSamClassic/wiki/How-to-building-a-package-for-Debian-or-Ubuntu.md)
+* [How to building a package for a repository for Debian/Ubuntu](https://github.com/tx00100xt/SeriousSamClassic/wiki/How-to-building-a-package-for-a-repository-for-Debian-or-Debian.md)
 * [Building a package for Fedora/CentOS](https://github.com/tx00100xt/SeriousSamClassic/wiki/How-to-building-a-package-for-Fedora-or-CentOS.md)
 * [Building a package for ALT Linux](https://github.com/tx00100xt/SeriousSamClassic/wiki/How-to-building-a-package-for-ALT-Linux.md)
 
