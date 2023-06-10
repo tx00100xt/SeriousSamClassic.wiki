@@ -39,9 +39,8 @@ If you have a digital copy of the game on Steam then the resources can be found 
 ~/.local/share/Steam/SteamApps/common/Serious Sam Classic The Second Encounter/ (the default Steam game installation directory on Linux).
 
 ```bash 
-cd SeriousSamClassic
-sudo cp -vfr "~/.local/share/Steam/SteamApps/common/Serious Sam Classic The First Encounter/"{*.gro,Levels,Help} /usr/share/serioussam/SamTFE
-sudo cp -vfr "~/.local/share/Steam/SteamApps/common/Serious Sam Classic The Second Encounter/"{*.gro,Levels,Help} /usr/share/serioussam/SamTSE
+sudo cp -vfr "$HOME/.local/share/Steam/steamapps/common/Serious Sam Classic The First Encounter/"{*.gro,Levels,Help} /usr/share/serioussam
+sudo cp -vfr "$HOME/.local/share/Steam/steamapps/common/Serious Sam Classic The Second Encounter/"{*.gro,Levels,Help} /usr/share/serioussamse
 ```
 
 #### GOG version.
@@ -57,12 +56,12 @@ to a home directory and run the following commands:
 
 ```bash 
 innoextract --gog setup_serious_sam_the_first_encounter_2.0.0.10.exe
-sudo cp -vfr "app/"{*.gro,Levels,Help} /usr/share/serioussam/SamTFE
+sudo cp -vfr "app/"{*.gro,Levels,Help} /usr/share/serioussam
 rm setup_serious_sam_the_first_encounter_2.0.0.10.exe
 rm -rf app
 rm -rf tmp
 innoextract --gog setup_serious_sam_the_second_encounter_2.1.0.8.exe
-sudo cp -vfr "app/"{*.gro,Levels,Help} /usr/share/serioussam/SamTSE
+sudo cp -vfr "app/"{*.gro,Levels,Help} /usr/share/serioussamse
 rm setup_serious_sam_the_first_encounter_2.0.0.10.exe
 rm -rf app
 rm -rf tmp
