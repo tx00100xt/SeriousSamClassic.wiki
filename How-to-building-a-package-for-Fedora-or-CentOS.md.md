@@ -41,6 +41,8 @@ The game libraries will be searched in the following [directories:](https://gith
 /usr/lib/arm-linux-gnueabihf/"internal game name"/
 /usr/lib/aarch64-linux-gnu/"internal game name"/
 /usr/lib/riscv64-linux-gnu/"internal game name"/
+/usr/lib/powerpc64-linux-gnu/"internal game name"/
+/usr/lib/s390x-linux-gnu/"internal game name"/
 </pre>
 
 The location of the libraries of modifications is also on the same principle.
@@ -52,6 +54,8 @@ The location of the libraries of modifications is also on the same principle.
 /usr/lib/arm-linux-gnueabihf/"internal game name"/Mods/"Mod name"/
 /usr/lib/aarch64-linux-gnu/"internal game name"/Mods/"Mod name"/
 /usr/lib/riscv64-linux-gnu/"internal game name"/Mods/"Mod name"/
+/usr/lib/powerpc64-linux-gnu/"internal game name"/Mods/"Mod name"/
+/usr/lib/s390x-linux-gnu/"internal game name"/Mods/"Mod name"/
 </pre>
 
 Game libraries are assigned a suffix defined in file ModEXT.txt
@@ -66,6 +70,8 @@ The game library engine must be located in the standard library search area. In 
 /usr/lib/arm-linux-gnueabihf
 /usr/lib/aarch64-linux-gnu
 /usr/lib/riscv64-linux-gnu
+/usr/lib/powerpc64-linux-gnu
+/usr/lib/s390x-linux-gnu
 </pre>
 
 The game executable first loads the engine library, which loads the remaining libraries from the subdirectory with the game's internal name.
