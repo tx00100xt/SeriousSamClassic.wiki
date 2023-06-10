@@ -41,6 +41,8 @@
 /usr/lib/arm-linux-gnueabihf/"внутреннее имя игры"/
 /usr/lib/aarch64-linux-gnu/"внутреннее имя игры"/
 /usr/lib/riscv64-linux-gnu/"внутреннее имя игры"/
+/usr/lib/powerpc64-linux-gnu/"внутреннее имя игры"/
+/usr/lib/s390x-linux-gnu/"внутреннее имя игры"/
 </pre>
 
 Расположение библиотек модификаций тоже по такому же принципу.
@@ -52,6 +54,8 @@
 /usr/lib/arm-linux-gnueabihf/"внутреннее имя игры"/Mods/"Имя мода"/
 /usr/lib/aarch64-linux-gnu/"внутреннее имя игры"/Mods/"имя мода"/
 /usr/lib/riscv64-linux-gnu/"внутреннее имя игры"/Mods/"имя мода"/
+/usr/lib/powerpc64-linux-gnu/"внутреннее имя игры"/Mods/"имя мода"/
+/usr/lib/s390x-linux-gnu/"внутреннее имя игры"/Mods/"имя мода"/
 </pre>
 
 Игровым библиотекам назначается суффикс, определенный в файле ModEXT.txt.
@@ -66,6 +70,8 @@
 /usr/lib/arm-linux-gnueabihf
 /usr/lib/aarch64-linux-gnu
 /usr/lib/riscv64-linux-gnu
+/usr/lib/powerpc64-linux-gnu
+/usr/lib/s390x-linux-gnu
 </pre>
 
 Исполняемый файл игры сначала загружает библиотеку движка, которая загружает остальные библиотеки из подкаталога с внутренним именем игры.
