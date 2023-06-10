@@ -170,7 +170,7 @@ cd SeriousSamAlphaRemake
 find . -name "CMakeLists.txt" -exec sed -i 's/-march=native/-mtune=generic/g' {} +
 cd ..
 ```
-#### Building SamTFE, SamTFE and XPLUS
+#### Building SamTFE, SamTSE and XPLUS
 ```bash 
 cd SeriousSamClassic
 mkdir build
@@ -180,7 +180,7 @@ cmake -DCMAKE_INSTALL_PREFIX:PATH=/usr ..
 make -j8
 cd ..
 cd build-xplus
-cmake -DCMAKE_INSTALL_PREFIX:PATH=/usr -DTFE=TRUE ..
+cmake -DCMAKE_INSTALL_PREFIX:PATH=/usr -DXPLUS=TRUE ..
 make -j8
 cd ../../../../
 ```
