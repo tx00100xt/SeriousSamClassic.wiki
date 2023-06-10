@@ -43,40 +43,19 @@ for var in a b c; do wget https://github.com/tx00100xt/serioussam-mods/raw/main/
 tar -xJvpf SamTSE-XPLUS.tar.xz -C SamTSE
 ```
 
-#### Далее соберём исполняемые файлы и библиотеки для игры Serious Sam The First Encounter вместе с модификацией XPLUS:
+#### Далее соберём исполняемые файлы и библиотеки для игры Serious Sam вместе с модификацией XPLUS:
 
 ```bash 
-cd SeriousSamClassic/SamTFE/Sources
+cd SeriousSamClassic
 mkdir build
 mkdir build-xplus
 cd build
-cmake -DCMAKE_BUILD_TYPE=Release -DTFE=TRUE ..
-make ecc
+cmake ..
 make -j8
 make install
 cd ..
 cd build-xplus
-cmake -DCMAKE_BUILD_TYPE=Release -DTFE=TRUE -DXPLUS=TRUE ..
-make ecc
-make -j8
-make install
-```
-
-#### Далее соберём исполняемые файлы и библиотеки для игры Serious Sam The Second Encounter вместе с модификацией XPLUS:
-
-```bash 
-cd SeriousSamClassic/SamTSE/Sources
-mkdir build
-mkdir build-xplus
-cd build
-cmake -DCMAKE_BUILD_TYPE=Release ..
-make ecc
-make -j8
-make install
-cd ..
-cd build-xplus
-cmake -DCMAKE_BUILD_TYPE=Release -DXPLUS=TRUE ..
-make ecc
+cmake -DXPLUS=TRUE ..
 make -j8
 make install
 ```
@@ -101,13 +80,14 @@ make -j8
 ##### Steam-версия.
 
 Если у вас есть цифровая копия игры в Steam, то ресурсы можно найти в
-~/.local/share/Steam/SteamApps/common/Serious Sam Classic The Second Encounter/ (каталог установки игры Steam по умолчанию в Linux).
+~/.local/share/Steam/steamapps/common/Serious Sam Classic The Second Encounter/ (каталог установки игры Steam по умолчанию в Linux).
 
 ```bash 
 cd SeriousSamClassic
-cp -vfr "~/.local/share/Steam/SteamApps/common/Serious Sam Classic The First Encounter/"{*.gro,Levels,Help} SamTFE
-cp -vfr "~/.local/share/Steam/SteamApps/common/Serious Sam Classic The Second Encounter/"{*.gro,Levels,Help} SamTSE
+rsync --progress -rh "$HOME/.local/share/Steam/steamapps/common/Serious Sam Classic The First Encounter/" SamTFE
+rsync --progress -rh "$HOME/.local/share/Steam/steamapps/common/Serious Sam Classic The Second Encounter/" SamTSE
 ```
+
 ##### GOG-версия.
 
 Если вы купили цифровую версию на GOG, вы можете распаковать ресурсы с помощью инструмента командной строки innoextract.
