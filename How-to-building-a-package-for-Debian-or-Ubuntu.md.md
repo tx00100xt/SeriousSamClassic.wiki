@@ -146,20 +146,6 @@ If you chose the first recommended option, set it to:
 /usr/share/serioussam/SE1_10b.gro - for TFE
 /usr/share/serioussamse/SE1_10b.gro - for TSE
 </pre>
-If you have chosen the second recommended option, then add additional lines to the post install script:  
-* Remark: For Ubuntu use **USER_NAME=$(loginctl user-status|awk 'NR==1{print $1}')** instead of **USER_NAME=$(logname)**
-```bash 
-USER_NAME=$(logname)
-if test -z "$USER_NAME" ; then USER_NAME=$(loginctl user-status|awk 'NR==1{print $1}')  ; fi
-USER_GROUP=$(id -gn $USER_NAME)
-HOME_DIR=$(cat /etc/passwd | grep $USER_NAME |  sed -r 's!^[^/]+!!' | sed -r 's/:.+//')
-mkdir -p $HOME_DIR/.local/share/Serious-Engine
-mkdir -p $HOME_DIR/.local/share/Serious-Engine/serioussam
-mkdir -p $HOME_DIR/.local/share/Serious-Engine/serioussamse
-cp -rf /usr/share/serioussam/SE1_10b.gro $HOME_DIR/.local/share/Serious-Engine/serioussam
-cp -rf /usr/share/serioussamse/SE1_10b.gro $HOME_DIR/.local/share/Serious-Engine/serioussamse
-chown -R $USER_NAME:$USER_GROUP $HOME_DIR/.local/share/Serious-Engine
-```
 As an example, when creating packages and placing data, we will choose the second option of the recommended location.  
 * Remark: [You can download ready-made deb packages and templates for building deb packages here.](https://github.com/tx00100xt/serioussam-packages)
 
@@ -184,40 +170,21 @@ cd SeriousSamAlphaRemake
 find . -name "CMakeLists.txt" -exec sed -i 's/-march=native/-mtune=generic/g' {} +
 cd ..
 ```
-#### Building SamTFE and SamTFE XPLUS
+#### Building SamTFE, SamTFE and XPLUS
 ```bash 
-cd SeriousSamClassic/SamTFE/Sources
+cd SeriousSamClassic
 mkdir build
 mkdir build-xplus
 cd build
-cmake -DCMAKE_INSTALL_PREFIX:PATH=/usr -DCMAKE_BUILD_TYPE=Release -DTFE=TRUE ..
-make ecc
+cmake -DCMAKE_INSTALL_PREFIX:PATH=/usr ..
 make -j8
 cd ..
-cp -vfr Entities/PlayerWeaponsHD.es Entities/PlayerWeapons.es
 cd build-xplus
-cmake -DCMAKE_INSTALL_PREFIX:PATH=/usr -DCMAKE_BUILD_TYPE=Release -DTFE=TRUE ..
-make ecc
+cmake -DCMAKE_INSTALL_PREFIX:PATH=/usr -DTFE=TRUE ..
 make -j8
 cd ../../../../
 ```
-#### Building SamTSE and SamTSE XPLUS
-```bash 
-cd SeriousSamClassic/SamTSE/Sources
-mkdir build
-mkdir build-xplus
-cd build
-cmake -DCMAKE_INSTALL_PREFIX:PATH=/usr -DCMAKE_BUILD_TYPE=Release ..
-make ecc
-make -j8
-cd ..
-cp -vfr EntitiesMP/PlayerWeaponsHD.es EntitiesMP/PlayerWeapons.es
-cd build-xplus
-cmake -DCMAKE_INSTALL_PREFIX:PATH=/usr -DCMAKE_BUILD_TYPE=Release ..
-make ecc
-make -j8
-cd ../../../../
-```
+
 #### Build for SeriousSamAlphaRemake
 ```bash 
 cd SeriousSamAlphaRemake/Sources
@@ -234,8 +201,8 @@ cd ../../../
 
 Create directories for the package being created.
 ```bash 
-mkdir serioussamclassic-1.10.4-1_buster13_amd64
-cd serioussamclassic-1.10.4-1_buster13_amd64
+mkdir serioussamclassic-1.10.5-1_buster13_amd64
+cd serioussamclassic-1.10.5-1_buster13_amd64
 mkdir {DEBIAN,usr,usr/bin,usr/share,usr/share/serioussam,usr/share/serioussamse,usr/share/applications}
 mkdir {usr/lib,usr/lib/x86_64-linux-gnu,usr/lib/x86_64-linux-gnu/serioussam,usr/lib/x86_64-linux-gnu/serioussamse}
 mkdir {usr/share/icons,usr/share/icons/hicolor,usr/share/icons/hicolor/32x32,usr/share/icons/hicolor/32x32/apps,,usr/share/icons/hicolor/48x48,usr/share/icons/hicolor/48x48/apps}
@@ -244,32 +211,32 @@ cd ..
 Let's copy the compiled files and data files.
 ```bash
 cd SeriousSamClassic
-cp -vfr SamTFE/Sources/build/serioussam* ../serioussamclassic-1.10.4-1_buster13_amd64/usr/bin
-cp -vfr SamTSE/Sources/build/serioussamse* ../serioussamclassic-1.10.4-1_buster13_amd64/usr/bin
-cp -vfr SamTFE/Sources/build/Debug/libEngine.so ../serioussamclassic-1.10.4-1_buster13_amd64/usr/lib/x86_64-linux-gnu
-cp -vfr SamTSE/Sources/build/Debug/libEngineMP.so ../serioussamclassic-1.10.4-1_buster13_amd64/usr/lib/x86_64-linux-gnu
-cp -vfr SamTFE/Sources/build/Debug/{libShaders.so,libGame.so,libEntities.so,libamp11lib.so} ../serioussamclassic-1.10.4-1_buster13_amd64/usr/lib/x86_64-linux-gnu/serioussam
-cp -vfr SamTSE/Sources/build/Debug/{libShaders.so,libGameMP.so,libEntitiesMP.so,libamp11lib.so} ../serioussamclassic-1.10.4-1_buster13_amd64/usr/lib/x86_64-linux-gnu/serioussamse
-cp -vfr SamTFE/{SE1_10b.gro,ModEXT.txt} ../serioussamclassic-1.10.4-1_buster13_amd64/usr/share/serioussam
-cp -vfr SamTSE/{SE1_10b.gro,ModEXT.txt} ../serioussamclassic-1.10.4-1_buster13_amd64/usr/share/serioussamse
+cp -vfr SamTFE/Sources/build/serioussam* ../serioussamclassic-1.10.5-1_buster13_amd64/usr/bin
+cp -vfr SamTSE/Sources/build/serioussamse* ../serioussamclassic-1.10.5-1_buster13_amd64/usr/bin
+cp -vfr SamTFE/Sources/build/Debug/libEngine.so ../serioussamclassic-1.10.5-1_buster13_amd64/usr/lib/x86_64-linux-gnu
+cp -vfr SamTSE/Sources/build/Debug/libEngineMP.so ../serioussamclassic-1.10.5-1_buster13_amd64/usr/lib/x86_64-linux-gnu
+cp -vfr SamTFE/Sources/build/Debug/{libShaders.so,libGame.so,libEntities.so,libamp11lib.so} ../serioussamclassic-1.10.5-1_buster13_amd64/usr/lib/x86_64-linux-gnu/serioussam
+cp -vfr SamTSE/Sources/build/Debug/{libShaders.so,libGameMP.so,libEntitiesMP.so,libamp11lib.so} ../serioussamclassic-1.10.5-1_buster13_amd64/usr/lib/x86_64-linux-gnu/serioussamse
+cp -vfr SamTFE/{SE1_10b.gro,ModEXT.txt} ../serioussamclassic-1.10.5-1_buster13_amd64/usr/share/serioussam
+cp -vfr SamTSE/{SE1_10b.gro,ModEXT.txt} ../serioussamclassic-1.10.5-1_buster13_amd64/usr/share/serioussamse
 cd ..
 ```
 Now let's create the files to create the deb package.
 
 ```bash
-cd serioussamclassic-1.10.4-1_buster13_amd64/DEBIAN
+cd serioussamclassic-1.10.5-1_buster13_amd64/DEBIAN
 ```
 ```bash
 nano -w control
 ```
 ```bash
 Package: serioussamclassic
-Version: 1.10.4-0
+Version: 1.10.5-1
 Architecture: amd64
 Section: games
 Priority: optional
 Installed-Size: 12600
-Maintainer: tx00100xt <tx00100xt@yandex.ru>
+Maintainer: YOUR_NAME <YOUR_EMAIL>
 Homepage: https://github.com/tx00100xt/SeriousSamClassic.git
 Pre-Depends:
 Conflicts: serioussamclassic-vk
@@ -285,17 +252,6 @@ chmod 775 postinst
 ```bash
 #!/bin/bash
 set -e
-USER_NAME=$(logname)
-if test -z "$USER_NAME" ; then USER_NAME=$(loginctl user-status|awk 'NR==1{print $1}')  ; fi
-USER_GROUP=$(id -gn $USER_NAME)
-HOME_DIR=$(cat /etc/passwd | grep $USER_NAME |  sed -r 's!^[^/]+!!' | sed -r 's/:.+//')
-mkdir -p $HOME_DIR/.local/share/Serious-Engine
-mkdir -p $HOME_DIR/.local/share/Serious-Engine/serioussam
-mkdir -p $HOME_DIR/.local/share/Serious-Engine/serioussamse
-cp -rf /usr/share/serioussam/SE1_10b.gro $HOME_DIR/.local/share/Serious-Engine/serioussam
-cp -rf /usr/share/serioussamse/SE1_10b.gro $HOME_DIR/.local/share/Serious-Engine/serioussamse
-chown -R $USER_NAME:$USER_GROUP $HOME_DIR/.local/share/Serious-Engine
-set -e
 if [ "$1" = "configure" ] && [ -x "`which update-menus 2>/dev/null`" ] ; then update-menus ; fi
 if [ "$1" = "configure" ] && [ -x "`which update-desktop-database 2>/dev/null`" ] ; then update-desktop-database ; fi
 ```
@@ -306,12 +262,6 @@ chmod 775 postrm
 ```
 ```bash
 #!/bin/bash
-set -e
-USER_NAME=$(logname)
-if test -z "$USER_NAME" ; then USER_NAME=$(loginctl user-status|awk 'NR==1{print $1}')  ; fi
-HOME_DIR=$(cat /etc/passwd | grep $USER_NAME |  sed -r 's!^[^/]+!!' | sed -r 's/:.+//')
-rm -rf $HOME_DIR/.local/share/Serious-Engine/serioussam/SE1_10b.gro
-rm -rf $HOME_DIR/.local/share/Serious-Engine/serioussamse/SE1_10b.gro
 set -e
 if [ -x "`which update-menus 2>/dev/null`" ] ; then update-menus ; fi
 if [ -x "`which update-desktop-database 2>/dev/null`" ] ; then update-desktop-database ; fi
@@ -366,12 +316,12 @@ Assign file permissions
 
 ```bash
 cd ../
-sudo chown -R root:root serioussamclassic-1.10.4-1_buster13_amd64
+sudo chown -R root:root serioussamclassic-1.10.5-1_buster13_amd64
 ```
 Let's build a deb package.
 
 ```bash
-sudo dpkg-deb --build serioussamclassic-1.10.4-1_buster13_amd64
+sudo dpkg-deb --build serioussamclassic-1.10.5-1_buster13_amd64
 ```
 Now let's build deb packages for modifications
 
@@ -379,8 +329,8 @@ Now let's build deb packages for modifications
 
 Create directories for the package being created.
 ```bash 
-mkdir serioussamclassic-xplus-1.10.4-1_buster13_amd64
-cd serioussamclassic-xplus-1.10.4-1_buster13_amd64
+mkdir serioussamclassic-xplus-1.10.5-1_buster13_amd64
+cd serioussamclassic-xplus-1.10.5-1_buster13_amd64
 mkdir {DEBIAN,usr,usr/lib,usr/lib/x86_64-linux-gnu}
 mkdir {usr/lib/x86_64-linux-gnu/serioussam,usr/lib/x86_64-linux-gnu/serioussamse}
 mkdir {usr/lib/x86_64-linux-gnu/serioussam/Mods,usr/lib/x86_64-linux-gnu/serioussam/Mods/XPLUS}
@@ -390,29 +340,29 @@ cd ..
 Let's copy the compiled files and data files.
 ```bash
 cd SeriousSamClassic
-cp -vfr SamTFE/Sources/build-xplus/Debug/libGame.so ../serioussamclassic-xplus-1.10.4-1_buster13_amd64/usr/lib/x86_64-linux-gnu/serioussam/Mods/XPLUS
-cp -vfr SamTFE/Sources/build-xplus/Debug/libEntities.so ../serioussamclassic-xplus-1.10.4-1_buster13_amd64/usr/lib/x86_64-linux-gnu/serioussam/Mods/XPLUS
-cp -vfr SamTSE/Sources/build-xplus/Debug/libGameMP.so ../serioussamclassic-xplus-1.10.4-1_buster13_amd64/usr/lib/x86_64-linux-gnu/serioussamse/Mods/XPLUS
-cp -vfr SamTSE/Sources/build-xplus/Debug/libEntitiesMP.so ../serioussamclassic-xplus-1.10.4-1_buster13_amd64/usr/lib/x86_64-linux-gnu/serioussamse/Mods/XPLUS
+cp -vfr SamTFE/Sources/build-xplus/Debug/libGame.so ../serioussamclassic-xplus-1.10.5-1_buster13_amd64/usr/lib/x86_64-linux-gnu/serioussam/Mods/XPLUS
+cp -vfr SamTFE/Sources/build-xplus/Debug/libEntities.so ../serioussamclassic-xplus-1.10.5-1_buster13_amd64/usr/lib/x86_64-linux-gnu/serioussam/Mods/XPLUS
+cp -vfr SamTSE/Sources/build-xplus/Debug/libGameMP.so ../serioussamclassic-xplus-1.10.5-1_buster13_amd64/usr/lib/x86_64-linux-gnu/serioussamse/Mods/XPLUS
+cp -vfr SamTSE/Sources/build-xplus/Debug/libEntitiesMP.so ../serioussamclassic-xplus-1.10.5-1_buster13_amd64/usr/lib/x86_64-linux-gnu/serioussamse/Mods/XPLUS
 cd ..
 ```
 Now let's create the files to create the deb package.
 
 ```bash
-cd serioussamclassic-xplus-1.10.4-1_buster13_amd64/DEBIAN
+cd serioussamclassic-xplus-1.10.5-1_buster13_amd64/DEBIAN
 ```
 ```bash
 nano -w control
 ```
 ```bash
 Package: serioussamclassic-xplus
-Version: 1.10.4-0
+Version: 1.10.5-1
 Architecture: amd64
 Section: games
 Priority: optional
 Installed-Size: 12600
-Maintainer: tx00100xt <tx00100xt@yandex.ru>
-Homepage: https://github.com/tx00100xt/SeriousSamClassic-VK.git
+Maintainer: YOUR_NAME <YOUR_EMAIL>
+Homepage: https://github.com/tx00100xt/SeriousSamClassic.git
 Pre-Depends:
 Recommends: mangohud
 Depends: libc6 (>= 2.28), libsdl2-2.0-0 (>= 2.0.6), libstdc++6 (>= 5), zlib1g (>= 1:1.1.4), libvorbisfile3, serioussamclassic | serioussamclassic-vk
@@ -450,12 +400,12 @@ Assign file permissions
 
 ```bash
 cd ../
-sudo chown -R root:root serioussamclassic-xplus-1.10.4-1_buster13_amd64
+sudo chown -R root:root serioussamclassic-xplus-1.10.5-1_buster13_amd64
 ```
 Let's build a deb package.
 
 ```bash
-sudo dpkg-deb --build serioussamclassic-xplus-1.10.4-1_buster13_amd64
+sudo dpkg-deb --build serioussamclassic-xplus-1.10.5-1_buster13_amd64
 ```
 #### serioussamclassic-alpha:
 
@@ -493,7 +443,7 @@ Architecture: amd64
 Section: games
 Priority: optional
 Installed-Size: 12600
-Maintainer: tx00100xt <tx00100xt@yandex.ru>
+Maintainer: YOUR_NAME <YOUR_EMAIL>
 Homepage: https://github.com/tx00100xt/SeriousSamAlphaRemake.git
 Pre-Depends:
 Recommends: mangohud
@@ -594,12 +544,14 @@ To start the game, you'll need the original resurces of a licensed copy of Serio
 #### Steam version. 
 
 If you have a digital copy of the game on Steam then the resources can be found in 
-~/.local/share/Steam/SteamApps/common/Serious Sam Classic The Second Encounter/ (the default Steam game installation directory on Linux).
+~/.local/share/Steam/steamapps/common/Serious Sam Classic The Second Encounter/ (the default Steam game installation directory on Linux).
 
-```bash 
+``````bash 
 cd SeriousSamClassic
-cp -vfr "~/.local/share/Steam/SteamApps/common/Serious Sam Classic The First Encounter/"{*.gro,Levels,Help} ~/.local/share/Serious-Engine/serioussam
-cp -vfr "~/.local/share/Steam/SteamApps/common/Serious Sam Classic The Second Encounter/"{*.gro,Levels,Help} ~/.local/share/Serious-Engine/serioussamse
+rsync --progress -rh "$HOME/.local/share/Steam/steamapps/common/Serious Sam Classic The First Encounter/" "$HOME/.local/share/Serious-Engine/serioussam"
+rsync --progress -rh "$HOME/.local/share/Steam/steamapps/common/Serious Sam Classic The Second Encounter/" "$HOME/.local/share/Serious-Engine/serioussamse"
+rm -fr "SamTFE/Bin/"{*.exe,*.dll,*.EXE,*.DLL}
+rm -fr "SamTSE/Bin/"{*.exe,*.dll,*.EXE,*.DLL}
 ```
 
 #### GOG version.
