@@ -147,7 +147,11 @@ If you chose the first recommended option, set it to:
 /usr/share/serioussamse/SE1_10b.gro - for TSE
 </pre>
 If you have chosen the second recommended option, then add additional lines to the post install script:
+If you have chosen the second recommended option, then add additional lines to the post install script:  
+(Note: not needed since version 1.10.5)
 ```bash 
+%post
+
 USER_NAME=$(logname)
 if test -z "$USER_NAME" ; then USER_NAME=$(loginctl user-status|awk 'NR==1{print $1}')  ; fi
 USER_GROUP=$(id -gn $USER_NAME)
@@ -158,6 +162,15 @@ mkdir -p $HOME_DIR/.local/share/Serious-Engine/serioussamse
 cp -rf /usr/share/serioussam/SE1_10b.gro $HOME_DIR/.local/share/Serious-Engine/serioussam
 cp -rf /usr/share/serioussamse/SE1_10b.gro $HOME_DIR/.local/share/Serious-Engine/serioussamse
 chown -R $USER_NAME:$USER_GROUP $HOME_DIR/.local/share/Serious-Engine
+```
+```bash 
+%postun
+
+USER_NAME=$(logname)
+if test -z "$USER_NAME" ; then USER_NAME=$(loginctl user-status|awk 'NR==1{print $1}')  ; fi
+HOME_DIR=$(cat /etc/passwd | grep $USER_NAME |  sed -r 's!^[^/]+!!' | sed -r 's/:.+//')
+rm -rf $HOME_DIR/.local/share/Serious-Engine/serioussam/SE1_10b.gro
+rm -rf $HOME_DIR/.local/share/Serious-Engine/serioussamse/SE1_10b.gro
 ```
 As an example, when creating packages and placing data, we will choose the second option of the recommended location.  
 * Remark: [You can download ready-made rpm packages and templates for building rpm packages here.](https://github.com/tx00100xt/serioussam-packages)
@@ -223,7 +236,7 @@ nano -w rpmbuild/SPECS/serioussamclassic.spec
 ```
 ```bash
 Name: serioussamclassic
-Version: 1.10.4
+Version: 1.10.5
 Release: 1%{?dist}
 Summary: Serious Sam Classic native Linux version 
 
@@ -405,26 +418,9 @@ install -D -m0755 ./SamTSE/SE1_10b.gro %buildroot%_datadir/serioussamse/
 %{_datadir}/icons/hicolor/128x128/apps/serioussam.png
 
 %post
-
-USER_NAME=$(logname)
-if test -z "$USER_NAME" ; then USER_NAME=$(loginctl user-status|awk 'NR==1{print $1}')  ; fi
-USER_GROUP=$(id -gn $USER_NAME)
-HOME_DIR=$(cat /etc/passwd | grep $USER_NAME |  sed -r 's!^[^/]+!!' | sed -r 's/:.+//')
-mkdir -p $HOME_DIR/.local/share/Serious-Engine
-mkdir -p $HOME_DIR/.local/share/Serious-Engine/serioussam
-mkdir -p $HOME_DIR/.local/share/Serious-Engine/serioussamse
-cp -rf /usr/share/serioussam/SE1_10b.gro $HOME_DIR/.local/share/Serious-Engine/serioussam
-cp -rf /usr/share/serioussamse/SE1_10b.gro $HOME_DIR/.local/share/Serious-Engine/serioussamse
-chown -R $USER_NAME:$USER_GROUP $HOME_DIR/.local/share/Serious-Engine
 update-desktop-database
 
 %postun
-
-USER_NAME=$(logname)
-if test -z "$USER_NAME" ; then USER_NAME=$(loginctl user-status|awk 'NR==1{print $1}')  ; fi
-HOME_DIR=$(cat /etc/passwd | grep $USER_NAME |  sed -r 's!^[^/]+!!' | sed -r 's/:.+//')
-rm -rf $HOME_DIR/.local/share/Serious-Engine/serioussam/SE1_10b.gro
-rm -rf $HOME_DIR/.local/share/Serious-Engine/serioussamse/SE1_10b.gro
 update-desktop-database
 
 %changelog
@@ -436,7 +432,7 @@ nano -w  rpmbuild/SPECS/serioussamclassic-xplus.spec
 ```
 ```bash
 Name: serioussamclassic-xplus
-Version: 1.10.4
+Version: 1.10.5
 Release: 1%{?dist}
 Summary: Serious Sam Classic native Linux modification
 
@@ -552,7 +548,7 @@ nano -w  rpmbuild/SPECS/serioussamclassic-alpha.spec
 ```
 ```bash
 Name: serioussamclassic-alpha
-Version: 1.5.1
+Version: 1.5.2
 Release: 1%{?dist}
 Summary: Serious Sam Classic native Linux modification
 
@@ -658,25 +654,25 @@ sudo dnf builddep rpmbuild/SPECS/serioussamclassic.spec
 
 Now we clone the repositories to your computer:
 ```bash
-git clone https://github.com/tx00100xt/SeriousSamClassic.git serioussamclassic-1.10.4
+git clone https://github.com/tx00100xt/SeriousSamClassic.git serioussamclassic-1.10.5
 ```
 ```bash
-git clone https://github.com/tx00100xt/SeriousSamClassic.git serioussamclassic-xplus-1.10.4
+git clone https://github.com/tx00100xt/SeriousSamClassic.git serioussamclassic-xplus-1.10.5
 ```
 ```bash
-git clone https://github.com/tx00100xt/SeriousSamAlphaRemake.git serioussamclassic-alpha-1.5.1
+git clone https://github.com/tx00100xt/SeriousSamAlphaRemake.git serioussamclassic-alpha-1.5.2
 ```
 We remove unnecessary:
 ```bash
-rm -rf serioussamclassic-1.10.4/.gi*
-rm -rf serioussamclassic-xplus-1.10.4/.gi*
-rm -rf serioussamclassic-alpha-1.5.1/.gi*
+rm -rf serioussamclassic-1.10.5/.gi*
+rm -rf serioussamclassic-xplus-1.10.5/.gi*
+rm -rf serioussamclassic-alpha-1.5.2/.gi*
 ```
 We prepare the archive and place it in the rpmbuild/SOURCES directory:
 ```bash
-tar -czvf rpmbuild/SOURCES/serioussamclassic-1.10.4.tar.gz serioussamclassic-1.10.4
-tar -czvf rpmbuild/SOURCES/serioussamclassic-xplus-1.10.4.tar.gz serioussamclassic-xplus-1.10.4
-tar -czvf rpmbuild/SOURCES/serioussamclassic-alpha-1.5.1.tar.gz serioussamclassic-alpha-1.5.1
+tar -czvf rpmbuild/SOURCES/serioussamclassic-1.10.5.tar.gz serioussamclassic-1.10.5
+tar -czvf rpmbuild/SOURCES/serioussamclassic-xplus-1.10.5.tar.gz serioussamclassic-xplus-1.10.5
+tar -czvf rpmbuild/SOURCES/serioussamclassic-alpha-1.5.2.tar.gz serioussamclassic-alpha-1.5.2
 ```
 Checking the correctness of the SPEC files:
 ```bash
@@ -686,7 +682,7 @@ rpmlint  rpmbuild/SPECS/serioussamclassic-alpha.spec
 ```
 In our case, the command returned a response:
 ```bash
-rpmbuild/SPECS/serioussamclassic.spec: W: invalid-url Source0: serioussamclassic-1.10.4.tar.gz
+rpmbuild/SPECS/serioussamclassic.spec: W: invalid-url Source0: serioussamclassic-1.10.5.tar.gz
 0 packages and 1 specfiles checked; 0 errors, 1 warnings.
 ```
 * This warning can be ignored.
