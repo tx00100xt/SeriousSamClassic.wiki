@@ -99,7 +99,7 @@ To start the game, you'll need the original resurces of a licensed copy of Serio
 #### Steam version. 
 
 If you have a digital copy of the game on Steam then the resources can be found in 
-~/.local/share/Steam/SteamApps/common/Serious Sam Classic The Second Encounter/ (the default Steam game installation directory on Linux).
+~/.local/share/Steam/steamapps/common/Serious Sam Classic The Second Encounter/ (the default Steam game installation directory on Linux).
 
 ```bash 
 cd SeriousSamClassic
