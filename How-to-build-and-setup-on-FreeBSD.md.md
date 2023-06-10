@@ -54,36 +54,16 @@ cd ../../
 ```
 #### Building SamTFE and SamTFE XPLUS:
 ```bash 
-cd SeriousSamClassic/SamTFE/Sources
+cd SeriousSamClassic
 mkdir build
 mkdir build-xplus
 cd build
-cmake -DCMAKE_BUILD_TYPE=Release -DTFE=TRUE ..
-make ecc
+cmake ..
 make -j8
 make install
 cd ..
 cd build-xplus
-cmake -DCMAKE_BUILD_TYPE=Release -DXPLUS=TRUE -DTFE=TRUE ..
-make ecc
-make -j8
-make install
-```
-
-#### Building SamTSE and SamTSE XPLUS:
-```bash 
-cd SeriousSamClassic/SamTSE/Sources
-mkdir build
-mkdir build-xplus
-cd build
-cmake -DCMAKE_BUILD_TYPE=Release ..
-make ecc
-make -j8
-make install
-cd ..
-cd build-xplus
-cmake -DCMAKE_BUILD_TYPE=Release -DXPLUS=TRUE ..
-make ecc
+cmake -DXPLUS=TRUE ..
 make -j8
 make install
 ```
@@ -110,12 +90,14 @@ To start the game, you'll need the original resurces of a licensed copy of Serio
 #### Steam version. 
 
 If you have a digital copy of the game on Steam then the resources can be found in 
-~/.local/share/Steam/SteamApps/common/Serious Sam Classic The Second Encounter/ (the default Steam game installation directory on Linux).
+~/.local/share/Steam/steamapps/common/Serious Sam Classic The Second Encounter/ (the default Steam game installation directory on Linux).
 
 ```bash 
 cd SeriousSamClassic
-cp -vfr "~/.local/share/Steam/SteamApps/common/Serious Sam Classic The First Encounter/"{*.gro,Levels,Help} SamTFE
-cp -vfr "~/.local/share/Steam/SteamApps/common/Serious Sam Classic The Second Encounter/"{*.gro,Levels,Help} SamTSE
+rsync --progress -rh "$HOME/.local/share/Steam/steamapps/common/Serious Sam Classic The First Encounter/" SamTFE
+rsync --progress -rh "$HOME/.local/share/Steam/steamapps/common/Serious Sam Classic The Second Encounter/" SamTSE
+rm -fr "SamTFE/Bin/"{*.exe,*.dll,*.EXE,*.DLL}
+rm -fr "SamTSE/Bin/"{*.exe,*.dll,*.EXE,*.DLL}
 ```
 
 #### GOG version.
