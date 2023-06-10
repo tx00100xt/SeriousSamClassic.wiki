@@ -147,6 +147,7 @@
 /usr/share/serioussamse/SE1_10b.gro — для TSE
 </pre>
 Если вы выбрали второй рекомендуемый вариант, то добавьте в постустановочный скрипт дополнительные строки:
+(Примечание: не нужно начиная с версии 1.10.5)
 ```bash 
 USER_NAME=$(logname)
 if test -z "$USER_NAME" ; then USER_NAME=$(loginctl user-status|awk 'NR==1{print $1}')  ; fi
@@ -198,21 +199,21 @@ apt-get install cmake gcc-c++ libSDL2-devel libogg-devel libstdc++-devel-static 
 ```
 Склонируем репозитории:
 ```bash 
-git clone https://github.com/tx00100xt/SeriousSamClassic.git serioussamclassic-1.10.4
-git clone https://github.com/tx00100xt/SeriousSamClassic.git serioussamclassic-xplus-1.10.4
-git clone https://github.com/tx00100xt/SeriousSamAlphaRemake.git serioussamclassic-alpha-1.5.1
+git clone https://github.com/tx00100xt/SeriousSamClassic.git serioussamclassic-1.10.5
+git clone https://github.com/tx00100xt/SeriousSamClassic.git serioussamclassic-xplus-1.10.5
+git clone https://github.com/tx00100xt/SeriousSamAlphaRemake.git serioussamclassic-alpha-1.5.2
 ```
 Уберем лишнее:
 ```bash 
-rm -rf serioussamclassic-1.10.4/.gi*
-rm -rf serioussamclassic-xplus-1.10.4/.gi*
-rm -rf serioussamclassic-alpha-1.5.1/.gi*
+rm -rf serioussamclassic-1.10.5/.gi*
+rm -rf serioussamclassic-xplus-1.10.5/.gi*
+rm -rf serioussamclassic-alpha-1.5.2/.gi*
 ```
 Создадим архивы:
 ```bash 
-tar -czvf RPM/SOURCES/serioussamclassic-1.10.4.tar.gz serioussamclassic-1.10.4
-tar -czvf RPM/SOURCES/serioussamclassic-xplus-1.10.4.tar.gz serioussamclassic-xplus-1.10.4
-tar -czvf RPM/SOURCES/serioussamclassic-alpha-1.5.1.tar.gz serioussamclassic-alpha-1.5.1
+tar -czvf RPM/SOURCES/serioussamclassic-1.10.4.tar.gz serioussamclassic-1.10.5
+tar -czvf RPM/SOURCES/serioussamclassic-xplus-1.10.4.tar.gz serioussamclassic-xplus-1.10.5
+tar -czvf RPM/SOURCES/serioussamclassic-alpha-1.5.1.tar.gz serioussamclassic-alpha-1.5.2
 ```
 Скопируем туда же файл иконки:
 ```bash 
@@ -227,7 +228,7 @@ nano -w RPM/SPECS/serioussamclassic.spec
 Name: serioussamclassic
 Summary: Serious Sam Classic native Linux version
 License: GPL2
-Version: 1.10.4
+Version: 1.10.5
 Release: alt1
 
 Group: Games/Arcade
@@ -442,7 +443,7 @@ nano -w RPM/SPECS/serioussamclassic-xplus.spec
 Name: serioussamclassic-xplus
 Summary: Serious Sam Classic native Linux modification
 License: GPL2
-Version: 1.10.4
+Version: 1.10.5
 Release: alt1
 
 Group: Games/Arcade
@@ -569,7 +570,7 @@ nano -w RPM/SPECS/serioussamclassic-alpha.spec
 Name: serioussamclassic-alpha
 Summary: Serious Sam Classic native Linux modification
 License: GPL2
-Version: 1.5.1
+Version: 1.5.2
 Release: alt1
 
 Group: Games/Arcade
@@ -685,9 +686,9 @@ exit
 ```
 Устанавливаем пакеты:
 ```bash 
-apt-get install serioussamclassic-1.10.4-alt1.x86_64.rpm
-apt-get install serioussamclassic-xplus-1.10.4-alt1.x86_64.rpm
-apt-get install serioussamclassic-alpha-1.10.4-alt1.x86_64.rpm
+apt-get install serioussamclassic-1.10.5-alt1.x86_64.rpm
+apt-get install serioussamclassic-xplus-1.10.5-alt1.x86_64.rpm
+apt-get install serioussamclassic-alpha-1.5.2-alt1.x86_64.rpm
 ```
 После установки нужно скопировать игровые данные в директории, которые мы выбрали.
 
@@ -745,9 +746,8 @@ rm -rf Mods
 ~/.local/share/Steam/SteamApps/common/Serious Sam Classic The Second Encounter/ (каталог установки игры Steam по умолчанию в Linux).
 
 ```bash 
-cd SeriousSamClassic
-cp -vfr "~/.local/share/Steam/SteamApps/common/Serious Sam Classic The First Encounter/"{*.gro,Levels,Help} ~/.local/share/Serious-Engine/serioussam
-cp -vfr "~/.local/share/Steam/SteamApps/common/Serious Sam Classic The Second Encounter/"{*.gro,Levels,Help} ~/.local/share/Serious-Engine/serioussamse
+rsync --progress -rh "$HOME/.local/share/Steam/steamapps/common/Serious Sam Classic The First Encounter/" "$HOME/.local/share/Serious-Engine/serioussam"
+rsync --progress -rh "$HOME/.local/share/Steam/steamapps/common/Serious Sam Classic The Second Encounter/" "$HOME/.local/share/Serious-Engine/serioussamse"
 ```
 
 #### GOG версия.
