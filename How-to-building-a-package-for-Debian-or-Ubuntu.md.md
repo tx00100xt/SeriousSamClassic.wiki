@@ -547,11 +547,8 @@ If you have a digital copy of the game on Steam then the resources can be found 
 ~/.local/share/Steam/steamapps/common/Serious Sam Classic The Second Encounter/ (the default Steam game installation directory on Linux).
 
 ```bash 
-cd SeriousSamClassic
 rsync --progress -rh "$HOME/.local/share/Steam/steamapps/common/Serious Sam Classic The First Encounter/" "$HOME/.local/share/Serious-Engine/serioussam"
 rsync --progress -rh "$HOME/.local/share/Steam/steamapps/common/Serious Sam Classic The Second Encounter/" "$HOME/.local/share/Serious-Engine/serioussamse"
-rm -fr "SamTFE/Bin/"{*.exe,*.dll,*.EXE,*.DLL}
-rm -fr "SamTSE/Bin/"{*.exe,*.dll,*.EXE,*.DLL}
 ```
 
 #### GOG version.
