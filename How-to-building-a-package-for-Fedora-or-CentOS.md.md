@@ -662,6 +662,9 @@ We remove unnecessary:
 rm -rf serioussamclassic-1.10.5/.gi*
 rm -rf serioussamclassic-xplus-1.10.5/.gi*
 rm -rf serioussamclassic-alpha-1.5.2/.gi*
+rm -rf serioussamclassic-1.10.5/Images
+rm -rf serioussamclassic-xplus-1.10.5/Images
+rm -rf serioussamclassic-alpha-1.5.2/Images
 ```
 We prepare the archive and place it in the rpmbuild/SOURCES directory:
 ```bash
