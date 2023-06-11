@@ -206,7 +206,7 @@ rpmdev-setuptree
 ```
 Устанавливаем зависимости сборки для пакетов, которые будем собирать:
 ```bash
-apt-get install cmake gcc-c++ libSDL2-devel libogg-devel libstdc++-devel-static libvorbis-devel rpm-macros-cmake zlib-devel
+apt-get install cmake gcc-c++ libSDL2-devel libogg-devel libstdc++-devel-static libvorbis-devel rpm-macros-cmake zlib-devel python3-dev nasm
 ```
 Склонируем репозитории:
 ```bash 
