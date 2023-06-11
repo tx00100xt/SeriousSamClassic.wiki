@@ -691,7 +691,7 @@ rpmbuild -ba rpmbuild/SPECS/serioussamclassic.spec
 rpmbuild -ba rpmbuild/SPECS/serioussamclassic-xplus.spec
 rpmbuild -ba rpmbuild/SPECS/serioussamclassic-alpha.spec
 ```
-If it passes without errors, we should find the RPM package in the rpmbuild/RPMS/x86_64 directory, where x86_64 is the package's architecture. Now we exit the user builder and install the packages using the **dnf** install command.
+If it passes without errors, we should find the RPM package in the rpmbuild/RPMS/x86_64 directory, where x86_64 is the package's architecture. Now we exit the user builder and install the packages using the **dnf install** command.
 
 ### Modifications resources
 
