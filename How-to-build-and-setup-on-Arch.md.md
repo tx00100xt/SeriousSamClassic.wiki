@@ -70,8 +70,7 @@ rm -rf commonappdata
 #### Physical  version.
 
 If you bought a physical copy of the game and you have an ISO of your disk, you can unpack the resources with the any archive manager. 
-Game resources are located in the Install directory of the disk. Just copy all the *.gro files from there, 
-as well as the Levels directory to directories /usr/share/serioussam and /usr/share/serioussamse, respectively, for games Serious Sam: The First Encounter and Serious Sam: The Second Encounter.
+Game resources are located in the Install directory of the disk. Just copy all content from there to directories /usr/share/serioussam and /usr/share/serioussamse, respectively, for games Serious Sam: The First Encounter and Serious Sam: The Second Encounter.
 
 #### Launching the game.
 
