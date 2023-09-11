@@ -744,12 +744,14 @@ sudo apt-get install innoextract
 ```bash 
 cd ~/.
 innoextract --gog setup_serious_sam_the_first_encounter_2.0.0.10.exe
-cp -vfr "app/"{*.gro,Levels,Help} ~/.local/share/Serious-Engine/serioussam
+rm -rf app/Bin
+cp -vfr app/* ~/.local/share/Serious-Engine/serioussam
 rm setup_serious_sam_the_first_encounter_2.0.0.10.exe
 rm -rf app
 rm -rf tmp
 innoextract --gog setup_serious_sam_the_second_encounter_2.1.0.8.exe
-cp -vfr "app/"{*.gro,Levels,Help} ~/.local/share/Serious-Engine/serioussamse
+rm -rf app/Bin
+cp -vfr app/* ~/.local/share/Serious-Engine/serioussamse
 rm setup_serious_sam_the_first_encounter_2.0.0.10.exe
 rm -rf app
 rm -rf tmp
@@ -758,8 +760,7 @@ rm -rf commonappdata
 #### CD версия.
 
 Если вы купили физическую копию игры и у вас есть ISO-образ вашего диска, вы можете распаковать ресурсы любым менеджером архивов.
-Ресурсы игры находятся в папке Install на диске. Просто скопируйте оттуда все файлы *.gro,
-а также каталог Levels в каталоги ~/.local/share/Serious-Engine/serioussam и ~/.local/share/Serious-Engine/serioussamse соответственно для игр Serious Sam: The First Encounter и Serious Sam: The Second Сталкиваться.
+Ресурсы игры находятся в папке Install на диске. Просто скопируйте оттуда весь контент (кроме директории Bin) в каталоги ~/.local/share/Serious-Engine/serioussam и ~/.local/share/Serious-Engine/serioussamse соответственно для игр Serious Sam: The First Encounter и Serious Sam: The Second Сталкиваться.
 
 #### Запускаем игру.
 
