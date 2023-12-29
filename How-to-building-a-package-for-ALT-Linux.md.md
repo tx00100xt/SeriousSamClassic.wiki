@@ -678,8 +678,8 @@ apt-get install serioussamclassic-alpha-1.5.2-alt1.x86_64.rpm
 
 #### Получение данных Aplha Remake
 ```bash 
-wget https://archive.org/download/serioussam-alpharemake-mod-data/SeriousSamAlphaRemake_v1.5.7z
-7z x -o~/.local/share/Serious-Engine/serioussam SeriousSamAlphaRemake_v1.5.7z
+wget https://archive.org/download/serious-sam-alpha-remake-data/SeriousSamAlphaRemake_v1.5.tar.xz
+tar xJvf SeriousSamAlphaRemake_v1.5.tar.xz -C SeriousSamClassic/SamTFE
 ```
 или
 ```bash 
