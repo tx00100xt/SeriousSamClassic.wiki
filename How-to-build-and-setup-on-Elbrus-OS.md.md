@@ -15,8 +15,8 @@ SeriousSamAlphaRemake/Sources/CMakeLists.txt можно заменить march=n
 Получим данные для модификации Serious Sam Alpha Remake:
 
 ```bash 
-wget https://archive.org/download/serious-sam-alpha-remake-mod-data/SeriousSamAlphaRemake_v1.5.7z
-7z x -oSamTFE SeriousSamAlphaRemake_v1.5.7z
+wget https://archive.org/download/serious-sam-alpha-remake-data/SeriousSamAlphaRemake_v1.5.tar.xz
+tar xJvf SeriousSamAlphaRemake_v1.5.tar.xz -C SeriousSamClassic/SamTFE
 ```
 или
 ```bash
