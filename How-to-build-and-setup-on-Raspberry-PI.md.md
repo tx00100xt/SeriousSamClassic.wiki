@@ -14,8 +14,8 @@ git clone https://github.com/tx00100xt/SeriousSamAlphaRemake.git
 ```
 #### Getting Aplha Remake Data
 ```bash 
-wget https://archive.org/download/serioussam-alpharemake-mod-data/SeriousSamAlphaRemake_v1.5.7z
-7z x -oSeriousSamClassic/SamTFE SeriousSamAlphaRemake_v1.5.7z
+wget https://archive.org/download/serious-sam-alpha-remake-data/SeriousSamAlphaRemake_v1.5.tar.xz
+tar xJvf SeriousSamAlphaRemake_v1.5.tar.xz -C SeriousSamClassic/SamTFE
 ```
 or
 ```bash 
