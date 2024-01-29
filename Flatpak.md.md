@@ -3,19 +3,19 @@ Flatpak
 You can also install the game using [io.itch.tx00100xt.SeriousSamClassic] flatpak from the flathub repository.   
 When you first start the game, you will be asked to place your game data along the following paths:
 ```
-~/.var/app/io.itch.tx00100xt.SeriousSamClassic-VK/data/Serious-Engine/serioussam
+~/.var/app/io.itch.tx00100xt.SeriousSamClassic/data/Serious-Engine/serioussam
 ```
 ```
-~/.var/app/io.itch.tx00100xt.SeriousSamClassic-VK/data/Serious-Engine/serioussamse
+~/.var/app/io.itch.tx00100xt.SeriousSamClassic/data/Serious-Engine/serioussamse
 ```
 You can place game data in these paths before starting the game. Then the game will start immediately.  
 To start the game, use the application menu. To start Serious Sam Classic The First Encounter, you can also use the command:  
 ```
-flatpak run io.itch.tx00100xt.SeriousSamClassic-VK
+flatpak run io.itch.tx00100xt.SeriousSamClassic
 ```
 To start Serious Sam Classic The Second Encounter, you can also use the command:  
 ```
-flatpak run --command=serioussamse io.itch.tx00100xt.SeriousSamClassic-VK
+flatpak run --command=serioussamse io.itch.tx00100xt.SeriousSamClassic
 ```
 
 ### Vulkan settings
