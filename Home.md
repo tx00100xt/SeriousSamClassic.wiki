@@ -8,7 +8,7 @@ The wiki details how to build and run the game with Alpha Remake and XPLUS modif
 * [About of XPLUS modification.](https://github.com/tx00100xt/SeriousSamClassic/wiki/About-XPLUS.md)
 
 ### Flatpak
-* [Install SeriousSamClassic-VK from flathub](https://github.com/tx00100xt/SeriousSamClassic/wiki/Flatpak.md)
+* [Install SeriousSamClassic from flathub](https://github.com/tx00100xt/SeriousSamClassic/wiki/Flatpak.md)
 
 ### Development
 
