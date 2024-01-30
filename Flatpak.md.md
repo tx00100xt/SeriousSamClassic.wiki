@@ -38,7 +38,6 @@ wget https://archive.org/download/sam-tfe-xplus/SamTFE-XPLUS.tar.xz
 wget https://archive.org/download/sam-tse-xplus/SamTSE-XPLUS.tar.xz
 tar -xJvpf SamTFE-XPLUS.tar.xz -C ~/.var/app/io.itch.tx00100xt.SeriousSamClassic/data/Serious-Engine/serioussam
 tar -xJvpf SamTSE-XPLUS.tar.xz -C ~/.var/app/io.itch.tx00100xt.SeriousSamClassic/data/Serious-Engine/serioussamse
-rm SamTFE-XPLUS.tar.xz && rm SamTSE-XPLUS.tar.xz
 ```
 or
 ```
@@ -47,7 +46,6 @@ for var in a b c; do wget https://github.com/tx00100xt/serioussam-mods/raw/main/
 for var in a b c; do wget https://github.com/tx00100xt/serioussam-mods/raw/main/SamTSE-XPLUS/SamTSE-XPLUS.tar.xz.parta$var; done; cat SamTSE-XPLUS.tar.xz.part* > SamTSE-XPLUS.tar.xz
 tar -xJvpf SamTFE-XPLUS.tar.xz -C ~/.var/app/io.itch.tx00100xt.SeriousSamClassic/data/Serious-Engine/serioussam
 tar -xJvpf SamTSE-XPLUS.tar.xz -C ~/.var/app/io.itch.tx00100xt.SeriousSamClassic/data/Serious-Engine/serioussamse
-rm SamTFE-XPLUS.tar.xz && rm SamTSE-XPLUS.tar.xz
 ```
 After unpacking the archives for the XPLUS mod, simply select this mod in the game menu.
 
