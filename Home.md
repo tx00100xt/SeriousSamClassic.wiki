@@ -10,6 +10,9 @@ The wiki details how to build and run the game with Alpha Remake and XPLUS modif
 ### Flatpak
 * [Install SeriousSamClassic from flathub](https://github.com/tx00100xt/SeriousSamClassic/wiki/Flatpak.md)
 
+### Snap
+* [Install SeriousSamClassic from snapcraft](https://github.com/tx00100xt/SeriousSamClassic/wiki/Snap.md)
+
 ### Development
 
 * [Building on Debian/Ubuntu Linux](https://github.com/tx00100xt/SeriousSamClassic/wiki/How-to-build-and-setup-on-Ubuntu.md)
