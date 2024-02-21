@@ -118,10 +118,10 @@ int main(int argc, char **argv, char **envp) {
 ```
 Compiling wrappers.
 ```bash
-gcc -static qemu-wrapper.c -DQEMU_CPU=cortex-a7  -O3 -s -o /usr/bin/qemu-arm-rpi3
-gcc -static qemu-wrapper.c -DQEMU_CPU=cortex-a7  -O3 -s -o /usr/bin/qemu-arm-rpi4
-gcc -static qemu-wrapper.c -DQEMU_CPU=cortex-a53 -O3 -s -o /usr/bin/qemu-aarch64-rpi3
-gcc -static qemu-wrapper.c -DQEMU_CPU=cortex-a72 -O3 -s -o /usr/bin/qemu-aarch64-rpi4
+sudo gcc -static qemu-wrapper.c -DQEMU_CPU=cortex-a7  -O3 -s -o /usr/bin/qemu-arm-rpi3
+sudo gcc -static qemu-wrapper.c -DQEMU_CPU=cortex-a7  -O3 -s -o /usr/bin/qemu-arm-rpi4
+sudo gcc -static qemu-wrapper.c -DQEMU_CPU=cortex-a53 -O3 -s -o /usr/bin/qemu-aarch64-rpi3
+sudo gcc -static qemu-wrapper.c -DQEMU_CPU=cortex-a72 -O3 -s -o /usr/bin/qemu-aarch64-rpi4
 ```
 Switching wrappers between configurations for Raspberry PI 3B and Raspberry PI 4 in the future will be using the creation of symbolic links.
 
@@ -336,8 +336,8 @@ sudo losetup -d /dev/loop0 /dev/loop1
 ```
 Let's copy the qemu to the guest systems.
 ```bash 
-cp -vft /usr/bin/qemu* /home/qemu/qemu-user/raspios-armhf-lite/usr/bin
-cp -vft /usr/bin/qemu* /home/qemu/qemu-user/raspios-arm64-lite/usr/bin
+cp -vfr /usr/bin/qemu* /home/qemu/qemu-user/raspios-armhf-lite/usr/bin
+cp -vfr /usr/bin/qemu* /home/qemu/qemu-user/raspios-arm64-lite/usr/bin
 ```
 And finally, we will create scripts in the guest systems that should be run after the chroot.
 
