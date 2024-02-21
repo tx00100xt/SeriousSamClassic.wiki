@@ -355,7 +355,7 @@ ln -sf qemu-aarch64-rpi3 qemu-aarch64-rpi
 cd /
 ```
 ```bash
-sudo nano -w /home/qemu/qemu-user/raspios-armhf-lite/rpi3.sh
+sudo nano -w /home/qemu/qemu-user/raspios-armhf-lite/rpi4.sh
 ```
 ```bash
 #!/bin/bash
@@ -368,7 +368,7 @@ ln -sf qemu-aarch64-rpi4 qemu-aarch64-rpi
 cd /
 ```
 ```bash
-sudo nano -w /home/qemu/qemu-user/raspios-armhf-lite/rpi3.sh
+sudo nano -w /home/qemu/qemu-user/raspios-arm64-lite/rpi3.sh
 ```
 ```bash
 #!/bin/bash
@@ -381,7 +381,7 @@ ln -sf qemu-aarch64-rpi3 qemu-aarch64-rpi
 cd /
 ```
 ```bash
-sudo nano -w /home/qemu/qemu-user/raspios-armhf-lite/rpi3.sh
+sudo nano -w /home/qemu/qemu-user/raspios-arm64-lite/rpi4.sh
 ```
 ```bash
 #!/bin/bash
